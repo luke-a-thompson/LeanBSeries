@@ -27,10 +27,6 @@
 \providecommand{\TChainTwo}{\wottree{\fill(0,0)circle(0.3);\fill(0,1.5)circle(0.3);\draw(0,0)--(0,1.5);}}
 \providecommand{\TChainThree}{\wottree{\fill(0,0)circle(0.3);\fill(0,1.5)circle(0.3);\fill(0,3)circle(0.3);\draw(0,0)--(0,3);}}
 \providecommand{\TTwoLeaves}{\wottree{\fill(0,0)circle(0.3);\fill(-0.8,1.5)circle(0.3);\fill(0.8,1.5)circle(0.3);\draw(-0.8,1.5)--(0,0)--(0.8,1.5);}}
-\providecommand{\TThreeLeaves}{\wottree{\fill(0,0)circle(0.3);\fill(-1,1.5)circle(0.3);\fill(0,1.5)circle(0.3);\fill(1,1.5)circle(0.3);\draw(-1,1.5)--(0,0)--(1,1.5);\draw(0,0)--(0,1.5);}}
-\providecommand{\TNestedTwoLeaves}{\wottree{\fill(0,0)circle(0.3);\fill(0,1.5)circle(0.3);\fill(-0.8,3)circle(0.3);\fill(0.8,3)circle(0.3);\draw(0,0)--(0,1.5);\draw(-0.8,3)--(0,1.5)--(0.8,3);}}
-\providecommand{\TLeafChainTwo}{\wottree{\fill(0,0)circle(0.3);\fill(-0.8,1.5)circle(0.3);\fill(0.8,1.5)circle(0.3);\fill(0.8,3)circle(0.3);\draw(-0.8,1.5)--(0,0)--(0.8,1.5)--(0.8,3);}}
-\providecommand{\TChainFour}{\wottree{\fill(0,0)circle(0.3);\fill(0,1.5)circle(0.3);\fill(0,3)circle(0.3);\fill(0,4.5)circle(0.3);\draw(0,0)--(0,4.5);}}
 \definecolor{wotblue}{RGB}{45,85,160}
 \definecolor{wotgreen}{RGB}{90,170,110}
 \definecolor{wotred}{RGB}{190,60,50}
@@ -177,35 +173,6 @@ For every polynomial $Q$ and every linear combination $\eta$ of trees,
 \begin{proof}
 By linearity take $Q=M_{\sigma_1}\cdots M_{\sigma_m}$ and $\eta=\sigma$, and use induction on $m$. Apply Lemma~\ref{lem:parts} to $z_i=x^{\bPhi(\sigma_i)}$ and $y=x^{\bPhi(\sigma)}$. By Lemma~\ref{lem:area} and \eqref{eq:grafting}, $\Area(z_i,y)=x^{\bPhi(\sigma_i\curvearrowright\sigma-\sigma\curvearrowright\sigma_i)}$ on $[0,s]$, so the terms of \eqref{eq:parts} are those of \eqref{eq:moment-recursion} evaluated at $x(t)$.
 \end{proof}
-
-Figure~\ref{fig:reduction} follows the recursion for $\Mom(M_{\TLeaf}^2;\TChainTwo)$, the integral $\int x^{\one}x^{\one}\,\mathrm dx^{\bc}$.
-
-\begin{figure}[htbp]
-\centering
-\begin{tikzpicture}[font=\footnotesize,>=stealth,
-  wotint/.style={draw=wotorange!80!black,fill=wotorange!18,rounded corners=2pt,inner sep=4pt,minimum height=7mm},
-  wotbdy/.style={draw=wotblue,fill=wotfill!14,rounded corners=2pt,inner sep=4pt,minimum height=7mm},
-  wotlab/.style={font=\footnotesize,text=black!70}]
-\node[wotint] (i2) at (0,0) {$3\displaystyle\int x^{\one}x^{\one}\,\mathrm dx^{\bc}$};
-\node[wotint] (i1) at (0,-2.5) {$2\displaystyle\int x^{\one}\,\mathrm dx^{\bPhi(\eta_1)}$};
-\node[wotint] (i0) at (0,-5.0) {$x^{\bPhi(\eta_2)}$};
-\node[wotbdy] (b2) at (8.3,0) {$M_{\TLeaf}^2M_{\TChainTwo}$};
-\node[wotbdy] (b1) at (8.3,-2.5) {$M_{\TLeaf}\bigl(M_{\TTwoLeaves}-M_{\TChainThree}\bigr)$};
-\node[wotbdy] (b0) at (8.3,-5.0) {$M_{\TThreeLeaves}-M_{\TNestedTwoLeaves}-M_{\TLeafChainTwo}+M_{\TChainFour}$};
-\draw[->,thick] (i2)--(b2) node[pos=0.45,above,wotlab] {boundary term $x^{\bc}x^{\one}x^{\one}$};
-\draw[->,thick] (i1)--(b1) node[pos=0.42,above,wotlab] {boundary term $x^{\bPhi(\eta_1)}x^{\one}$};
-\draw[->,thick] (i0)--(b0) node[pos=0.35,above,wotlab] {no factor left};
-\draw[->,thick] (i2)--(i1);
-\draw[->,thick] (i1)--(i0);
-\node[wotlab,right,align=left] at (0.15,-1.25) {$+\,2\int x^{\one}\,\mathrm d\Area(x^{\one},x^{\bc})$, where by Lemma~\ref{lem:area}\\[2pt]$\Area(x^{\one},x^{\bc})=x^{\bPhi(\eta_1)}$,\quad $\eta_1=\TLeaf\curvearrowright\TChainTwo-\TChainTwo\curvearrowright\TLeaf=\TTwoLeaves-\TChainThree$};
-\node[wotlab,right,align=left] at (0.15,-3.75) {$+\,\Area(x^{\one},x^{\bPhi(\eta_1)})$, where by Lemma~\ref{lem:area}\\[2pt]$\Area(x^{\one},x^{\bPhi(\eta_1)})=x^{\bPhi(\eta_2)}$,\quad $\eta_2=\TLeaf\curvearrowright\eta_1-\eta_1\curvearrowright\TLeaf$};
-\node[wotlab,left] at (-1.7,0) {2 factors};
-\node[wotlab,left] at (-1.7,-2.5) {1 factor};
-\node[wotlab,left] at (-1.7,-5.0) {0 factors};
-\end{tikzpicture}
-\caption{The reduction of Proposition~\ref{prop:weights} for $\int x^{\one}x^{\one}\,\mathrm dx^{\bc}$. Each application of Lemma~\ref{lem:parts} splits off a boundary term (right) and leaves integrals against areas with one factor fewer; Lemma~\ref{lem:area} turns each area into the path coordinate of a grafting commutator. The sum of the three boundary terms is $3\,\Mom(M_{\protect\TLeaf}^2;\protect\TChainTwo)$, a polynomial in classical elementary weights of order four.}
-\label{fig:reduction}
-\end{figure}
 
 \subsection{Order transfer}
 
