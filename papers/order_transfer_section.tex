@@ -1,0 +1,506 @@
+% ---------------------------------------------------------------------------
+% Forward order for general Williamson coefficients.
+%
+% Body only: \include{order_transfer_section} (or \input) from the main paper.
+% Needs amsmath, amssymb, amsthm and tikz, and the environments theorem,
+% lemma, proposition, example and remark. Macros and tree glyphs are only
+% provided here if the main paper has not defined them already.
+% A standalone wrapper is in williamson_order_transfer.tex.
+% ---------------------------------------------------------------------------
+\providecommand{\one}{\mathbf 1}
+\providecommand{\bA}{\mathbf A}
+\providecommand{\bb}{\mathbf b}
+\providecommand{\bc}{\mathbf c}
+\providecommand{\ba}{\mathbf a}
+\providecommand{\bw}{\mathbf w}
+\providecommand{\bbeta}{\boldsymbol\beta}
+\providecommand{\bPhi}{\boldsymbol\Phi}
+\providecommand{\bg}{\mathbf g}
+\providecommand{\Area}{\operatorname{Area}}
+\providecommand{\Tpl}{\mathcal T^{\mathrm{pl}}}
+\providecommand{\Fpl}{\mathcal F^{\mathrm{pl}}}
+\providecommand{\phiex}{\phi_{\mathrm{ex}}}
+\providecommand{\EESc}{\mathrm{EES}_{\mathrm c}}
+\providecommand{\CFEESc}{\mathrm{CF\text{-}EES}_{\mathrm c}}
+\providecommand{\ex}{\mathrm{ex}}
+\providecommand{\Mom}{\mathcal I}
+% Tree glyphs (self-contained fallbacks, smaller in sub- and superscripts).
+\providecommand{\wottreeat}[2]{\tikz[baseline=-0.25ex,x=0.8ex,y=0.8ex,scale=#1]{#2}}
+\providecommand{\wottree}[1]{\ifmmode\mathchoice{\wottreeat{1}{#1}}{\wottreeat{1}{#1}}{\wottreeat{0.75}{#1}}{\wottreeat{0.62}{#1}}\else\wottreeat{1}{#1}\fi}
+\providecommand{\TLeaf}{\wottree{\fill(0,0)circle(0.3);}}
+\providecommand{\TChainTwo}{\wottree{\fill(0,0)circle(0.3);\fill(0,1.5)circle(0.3);\draw(0,0)--(0,1.5);}}
+\providecommand{\TChainThree}{\wottree{\fill(0,0)circle(0.3);\fill(0,1.5)circle(0.3);\fill(0,3)circle(0.3);\draw(0,0)--(0,3);}}
+\providecommand{\TTwoLeaves}{\wottree{\fill(0,0)circle(0.3);\fill(-0.8,1.5)circle(0.3);\fill(0.8,1.5)circle(0.3);\draw(-0.8,1.5)--(0,0)--(0.8,1.5);}}
+\definecolor{wotblue}{RGB}{45,85,160}
+\definecolor{wotfill}{RGB}{70,120,200}
+\definecolor{wotorange}{RGB}{230,150,60}
+\definecolor{wotgreen}{RGB}{90,170,110}
+
+\section{Forward order for general Williamson coefficients}
+\label{sec:order-transfer}
+
+We show that the commutator-free method \eqref{eq:bazavov-cf-lift} inherits the classical order of the Runge--Kutta method \eqref{eq:2n_rk}, for arbitrary real coefficients $(A_i,B_i)_{i=1}^s$ and every order $p$. Three facts drive the proof.
+\begin{enumerate}
+\item The piecewise-linear path through the rows of $\bA$ and then $\bb^\top$, with one segment for each exponential, has a signature whose coefficients are exactly the Lie--Butcher coefficients of the commutator-free method (Lemma~\ref{lem:stages-signature}).
+\item For Williamson coefficients, the signed area between two linear projections of this path is again a linear projection (Lemma~\ref{lem:area}).
+\item Integration by parts trades a factor of an iterated integral for a signed area (Lemma~\ref{lem:parts}).
+\end{enumerate}
+Together they express every coefficient of the lifted method as an explicit polynomial in the classical elementary weights, the same polynomial for every Williamson scheme. The exact flow has the same structure, so the lifted coefficients agree with those of the exact flow whenever the elementary weights do. We follow the cosine scheme $\EESc(2,5)$ through each step.
+
+% ---------------------------------------------------------------------------
+\subsection{The coefficient path}
+
+Let $\bbeta_i=(\beta_{i1},\ldots,\beta_{is})$ be the $i$th row of the coefficients \eqref{eq:cfees25-betas-general}, with $\beta_{ij}=0$ for $j>i$. Equivalently, $\bbeta_i=B_i\bw_i$, where
+\begin{equation}
+\label{eq:williamson-rows}
+\bw_0=0,\qquad \bw_i=A_i\bw_{i-1}+\mathbf e_i^\top,
+\end{equation}
+and $\mathbf e_i^\top$ is the $i$th coordinate row. By \eqref{eq:williamson-unroll}, the rows $\ba_i$ of the Butcher matrix $\bA=(a_{ij})$ and the weights $\bb$ are partial sums of these rows. Setting $\ba_{s+1}=\bb^\top$, we have
+\begin{equation}
+\label{eq:tableau-rows}
+\ba_i=\sum_{l<i}\bbeta_l,\qquad 1\leq i\leq s+1.
+\end{equation}
+
+The \emph{coefficient path} $x:[0,s]\to\mathbb R^{1\times s}$ is the piecewise-linear path with vertices $x(l)=\ba_{l+1}$, $0\leq l\leq s$. Its $l$th segment has increment $\bbeta_l$. For $u\in\mathbb R^s$, write $x^u=xu$ for the scalar projection, and for $u_1,\ldots,u_m\in\mathbb R^s$ write
+\[
+S_t(u_1\cdots u_m)=\int_{0<t_1<\cdots<t_m<t}\mathrm dx^{u_1}_{t_1}\cdots\mathrm dx^{u_m}_{t_m},
+\qquad S_t(\emptyset)=1,
+\]
+for the signature of $x$ paired with $u_1\otimes\cdots\otimes u_m$. Equivalently,
+\begin{equation}
+\label{eq:signature-recursion}
+S_t(u_1\cdots u_m)=\int_0^tS_v(u_1\cdots u_{m-1})\,\mathrm dx^{u_m}_v .
+\end{equation}
+Along the $l$th segment each $x^{u_r}$ grows linearly, by $\bbeta_lu_r$, and the iterated integral over that segment alone is $\frac1{m!}\prod_r\bbeta_lu_r$. Integrals over several segments are built from these by Chen's identity, which sorts the ordered times $t_1<\cdots<t_m$ into the segments they fall in.
+
+\begin{example}[The coefficient path of $\EESc(2,5)$]
+\label{ex:path-ees25}
+The scheme $\EESc(2,5)$ of \eqref{eq:cosine25-tables} has $s=3$ stages, Williamson coefficients $A_i=0,-\frac12,-2$ and $B_i=\frac12,1,\frac14$, and therefore
+\[
+\bbeta_1=(\tfrac12,0,0),\qquad \bbeta_2=(-\tfrac12,1,0),\qquad \bbeta_3=(\tfrac14,-\tfrac12,\tfrac14).
+\]
+Its tableau and coefficient path are shown in Figure~\ref{fig:path-ees25}. The nodes are $\bc=\bA\one=(0,\frac12,1)^\top$. The scheme has classical order two, since $\bb^\top\one=1$ and $\bb^\top\bc=\frac12$, but not three:
+\begin{equation}
+\label{eq:ees25-weights}
+\bb^\top(\bc\odot\bc)=\tfrac38\neq\tfrac13,\qquad \bb^\top\bA\bc=\tfrac18\neq\tfrac16 .
+\end{equation}
+\end{example}
+
+\begin{figure}[htb]
+\centering
+\begin{minipage}[c]{0.30\linewidth}
+\[
+\renewcommand{\arraystretch}{1.25}
+\begin{array}{c|ccc}
+0&0&0&0\\
+\tfrac12&\tfrac12&0&0\\
+1&0&1&0\\\hline
+&\tfrac14&\tfrac12&\tfrac14
+\end{array}
+\]
+\end{minipage}\hfill
+\begin{minipage}[c]{0.68\linewidth}
+\centering
+\begin{tikzpicture}[x={(5.0cm,0cm)},y={(0cm,3.0cm)},z={(2.3cm,1.5cm)},font=\small,>=stealth]
+\coordinate (a1) at (0,0,0);
+\coordinate (a2) at (1/2,0,0);
+\coordinate (a3) at (0,1,0);
+\coordinate (b) at (1/4,1/2,1/4);
+\coordinate (bshadow) at (1/4,1/2,0);
+\draw[->,gray!65] (-0.12,0,0)--(0.78,0,0) node[right] {$x_1$};
+\draw[->,gray!65] (a1)--(0,1.2,0) node[above] {$x_2$};
+\draw[->,gray!65] (a1)--(0,0,0.34) node[right=-1pt] {$x_3$};
+\draw[gray!55,densely dotted] (b)--(bshadow);
+\fill[gray!55] (bshadow) circle (0.9pt);
+\draw[->,very thick,wotblue] (a1)--(a2) node[midway,below] {$\bbeta_1$};
+\draw[->,very thick,wotblue] (a2)--(a3) node[pos=0.38,above right=-1pt] {$\bbeta_2$};
+\draw[->,very thick,wotblue] (a3)--(b) node[midway,above right=-2pt] {$\bbeta_3$};
+\foreach \p in {a1,a2,a3,b} \fill[wotblue] (\p) circle (1.7pt);
+\node[below left] at (a1) {$\ba_1=0$};
+\node[below right] at (a2) {$\ba_2=(\tfrac12,0,0)$};
+\node[left] at (a3) {$\ba_3=(0,1,0)$};
+\node[right] at (b) {$\bb^\top=(\tfrac14,\tfrac12,\tfrac14)$};
+\end{tikzpicture}
+\end{minipage}
+\caption{The tableau of $\EESc(2,5)$ and its coefficient path in $\mathbb R^{1\times3}$. The path visits the rows of $\bA$ and ends at $\bb^\top$; each segment is one exponential of the lifted method. The dotted line drops $\bb^\top$ onto the $(x_1,x_2)$-plane.}
+\label{fig:path-ees25}
+\end{figure}
+
+Recall that $g_{l+1}(B_+(\tau_1\cdots\tau_k))$ is the Lie--Butcher coefficient of the forest $\tau_1\cdots\tau_k$ in the stage $Y_l$, reached after $l$ exponentials. For $l=s$ it is $\phi(\tau_1\cdots\tau_k)$, the coefficient in the MKW order condition for that forest. For a tree $\tau$, let $\bg(\tau)=(g_1(\tau),\ldots,g_s(\tau))^\top$ be its coefficients in the $s$ slopes.
+
+By \eqref{eq:owren-exponential}, the $l$th exponential contains $\tau$ with coefficient $\mathcal V_l(\tau)=\bbeta_l\bg(\tau)$, which is how much $x^{\bg(\tau)}$ grows on the $l$th segment. Each exponential therefore acts as one straight segment of the path, and composing exponentials corresponds to appending segments.
+
+\begin{lemma}[Lie--Butcher coefficients as signatures]
+\label{lem:stages-signature}
+For $0\leq l\leq s$ and $\tau_1,\ldots,\tau_k\in\Tpl$,
+\[
+g_{l+1}(B_+(\tau_1\cdots\tau_k))=S_l\bigl(\bg(\tau_1)\cdots\bg(\tau_k)\bigr).
+\]
+In particular, $\phi(\tau_1\cdots\tau_k)=S_s(\bg(\tau_1)\cdots\bg(\tau_k))$.
+\end{lemma}
+
+\begin{proof}
+The increment of $x^{\bg(\tau)}$ over the $l$th segment is $\bbeta_l\bg(\tau)=\mathcal V_l(\tau)$. Hence \eqref{eq:owren-exponential} is the signature of the $l$th segment, and \eqref{eq:cfees-row-recursion} is Chen's identity for appending it. Both sides equal $\varepsilon(\tau_1\cdots\tau_k)$ when $l=0$.
+\end{proof}
+
+The simplest cases show what the lemma produces. With a single tree the integral is just the total growth of the path, so $\bg(B_+(\tau))=\bA\bg(\tau)$; for $\tau=\TLeaf$ this gives the vector of nodes, $\bg(\TChainTwo)=\bc=\bA\one$. With the same tree repeated, the integral is a power divided by a factorial; for example, $\bg(\TTwoLeaves)=\frac12\bc\odot\bc$. The order of the exponentials matters only when different trees appear, since in general $S_l(\bc\,\one)\neq S_l(\one\,\bc)$.
+
+\begin{example}[Stage vectors of $\EESc(2,5)$]
+\label{ex:stages-ees25}
+In Example~\ref{ex:path-ees25},
+\begin{align*}
+\bg(\TLeaf)&=\one, & \bg(\TChainTwo)&=\bc=(0,\tfrac12,1)^\top,\\
+\bg(\TChainThree)&=\bA\bc=(0,0,\tfrac12)^\top, & \bg(\TTwoLeaves)&=\tfrac12\bc\odot\bc=(0,\tfrac18,\tfrac12)^\top .
+\end{align*}
+These are read off from the scalar paths $x^{\one}$ and $x^{\bc}$ at the integer times $t=0,1,2$, and their values at $t=3$ are the weights $\bb^\top\one$ and $\bb^\top\bc$ (Figure~\ref{fig:projections-ees25}). The first coefficients that depend on the order of the exponentials are those of $\TChainTwo\,\TLeaf$ and $\TLeaf\,\TChainTwo$. The increments of $x^{\bc}$ over the three segments are $\bbeta_l\bc=0,\frac12,0$ and those of $x^{\one}$ are $\bbeta_l\one=\frac12,\frac12,0$, so Chen's identity gives
+\[
+S_3(\bc\,\one)=\tfrac12\cdot\tfrac12\cdot\tfrac12=\tfrac18,
+\qquad
+S_3(\one\,\bc)=\tfrac12\cdot\tfrac12+\tfrac12\cdot\tfrac12\cdot\tfrac12=\tfrac38 .
+\]
+In the first, both times fall in the second segment. In the second, either the first time falls in segment one and the second in segment two, or both fall in segment two.
+\end{example}
+
+\begin{figure}[htb]
+\centering
+\begin{tikzpicture}[x=2.6cm,y=3.2cm,font=\small,>=stealth]
+\draw[->,gray] (0,0)--(3.45,0) node[right]{$t$};
+\draw[->,gray] (0,0)--(0,1.22);
+\foreach \t in {1,2,3} {\draw[gray] (\t,0)--(\t,-0.025) node[below]{$\t$};}
+\draw[gray] (0,0)--(0,-0.025) node[below]{$0$};
+\foreach \v/\l in {0.5/{\tfrac12},1/1} {\draw[gray] (0,\v)--(-0.03,\v) node[left]{$\l$};}
+\draw[gray!50,densely dotted] (0,1)--(3,1);
+\draw[gray!50,densely dotted] (0,0.5)--(3,0.5);
+\foreach \t in {1,2,3} \draw[gray!50,densely dotted] (\t,0)--(\t,1);
+% x^1
+\draw[very thick,wotblue] (0,0)--(1,0.5)--(2,1)--(3,1);
+\foreach \p in {(0,0),(1,0.5),(2,1),(3,1)} \fill[wotblue] \p circle (1.6pt);
+% x^c
+\draw[very thick,wotorange] (0,0)--(1,0)--(2,0.5)--(3,0.5);
+\foreach \p in {(1,0),(2,0.5),(3,0.5)} \fill[wotorange] \p circle (1.6pt);
+\node[wotblue,above left] at (1.55,0.78) {$x^{\one}$};
+\node[wotorange!85!black,below right] at (1.55,0.26) {$x^{\bc}$};
+\node[wotblue,above,font=\footnotesize] at (1,0.5) {$c_2$};
+\node[wotblue,above,font=\footnotesize] at (2,1) {$c_3$};
+\node[wotblue,above right,font=\footnotesize] at (3,1) {$\bb^\top\one=1$};
+\node[wotorange!85!black,below right,font=\footnotesize] at (2,0.5) {$(\bA\bc)_3$};
+\node[wotorange!85!black,right,font=\footnotesize] at (3,0.5) {$\bb^\top\bc=\tfrac12$};
+\node[font=\footnotesize,gray!70!black] at (0.5,1.12) {$\bbeta_1$};
+\node[font=\footnotesize,gray!70!black] at (1.5,1.12) {$\bbeta_2$};
+\node[font=\footnotesize,gray!70!black] at (2.5,1.12) {$\bbeta_3$};
+\end{tikzpicture}
+\caption{Two scalar projections of the coefficient path of $\EESc(2,5)$. At the integer times $t=i-1$ they take the values $c_i$ and $(\bA\bc)_i$, the stage coefficients of $\protect\TChainTwo$ and $\protect\TChainThree$; at $t=3$ they reach the weights. Neither moves on the third segment, because $\bbeta_3\one=\bbeta_3\bc=0$.}
+\label{fig:projections-ees25}
+\end{figure}
+
+% ---------------------------------------------------------------------------
+\subsection{Areas are path coordinates}
+
+Let $\mathcal T$ be the set of (non-planar) rooted trees, with $\tau!=|\tau|\,\tau_1!\cdots\tau_k!$ for $\tau=B_+(\tau_1\cdots\tau_k)$ and $\TLeaf!=1$. The elementary weight vectors $\bPhi(\tau)\in\mathbb R^s$ are
+\[
+\bPhi(\TLeaf)=\one,\qquad \bPhi(B_+(\tau_1\cdots\tau_k))=\bA\bPhi(\tau_1)\odot\cdots\odot\bA\bPhi(\tau_k),
+\]
+where $\odot$ is the componentwise product, and \eqref{eq:2n_rk} has classical order $p$ if and only if $\bb^\top\bPhi(\tau)=1/\tau!$ for all $\tau\in\mathcal T$ with $|\tau|\leq p$. For $u,v\in\mathbb R^s$ define
+\[
+u\triangleright v=(\bA u)\odot v,\qquad D(u,v)=u\triangleright v-v\triangleright u.
+\]
+If $\sigma\curvearrowright\tau=B_+(\tau_1\cdots\tau_k\sigma)$ denotes grafting $\sigma$ onto the root of $\tau=B_+(\tau_1\cdots\tau_k)$, the definition of $\bPhi$ gives $\bPhi(\sigma)\triangleright\bPhi(\tau)=\bPhi(\sigma\curvearrowright\tau)$. Extending $\bPhi$ linearly,
+\begin{equation}
+\label{eq:grafting}
+D(\bPhi(\sigma),\bPhi(\tau))=\bPhi(\sigma\curvearrowright\tau-\tau\curvearrowright\sigma).
+\end{equation}
+For scalar paths $f,g$ with $f(0)=g(0)=0$, write $\Area(f,g)_t=\int_0^tf\,\mathrm dg-g\,\mathrm df$, twice the L\'evy area of the planar path $(f,g)$.
+
+\begin{lemma}[Areas are path coordinates]
+\label{lem:area}
+For all $u,v\in\mathbb R^s$, $\Area(x^u,x^v)=x^{D(u,v)}$ on $[0,s]$.
+\end{lemma}
+
+\begin{proof}
+On the $i$th segment, $x=\ba_i+\theta\bbeta_i$ with $\theta\in[0,1]$, so the terms in $\theta$ cancel in the signed-area contribution
+\[
+x^u\,\mathrm dx^v-x^v\,\mathrm dx^u
+=\bigl((\ba_iu)(\bbeta_iv)-(\ba_iv)(\bbeta_iu)\bigr)\mathrm d\theta.
+\]
+Since $\mathrm dx^{D(u,v)}=\bbeta_i D(u,v)\,\mathrm d\theta$ and both sides of the lemma vanish at $t=0$, it suffices to prove
+\begin{equation}
+\label{eq:segment-area}
+r\,D(u,v)=(\ba_iu)(rv)-(\ba_iv)(ru)
+\end{equation}
+for $r=\bbeta_i$, or equivalently for $r=\bw_i$. Both sides are linear in $r$, and $r=\mathbf e_i^\top$ satisfies \eqref{eq:segment-area} because $(\bA u)_i=\ba_iu$; this settles $i=1$. For $i\geq2$, assume \eqref{eq:segment-area} for $r=\bw_{i-1}$ with $\ba_{i-1}$ in place of $\ba_i$. Replacing $\ba_{i-1}$ by $\ba_i=\ba_{i-1}+B_{i-1}\bw_{i-1}$ adds $B_{i-1}\bigl((\bw_{i-1}u)(\bw_{i-1}v)-(\bw_{i-1}v)(\bw_{i-1}u)\bigr)=0$, so $r=\bw_{i-1}$ also satisfies \eqref{eq:segment-area}. Linearity and \eqref{eq:williamson-rows} give it for $\bw_i=A_i\bw_{i-1}+\mathbf e_i^\top$.
+\end{proof}
+
+By \eqref{eq:grafting}, Lemma~\ref{lem:area} says that the area of two tree projections of $x$ is the projection of the commutator of grafting. This is the only place where the Williamson structure \eqref{eq:williamson-rows} is used. Because the identity holds on all of $[0,s]$, and not only at the vertices, it can be used under an integral sign.
+
+\begin{example}[An area of $\EESc(2,5)$]
+\label{ex:area-ees25}
+In Example~\ref{ex:path-ees25}, $\bPhi(\TLeaf)=\one$ and $\bPhi(\TChainTwo)=\bc$, and \eqref{eq:grafting} gives
+\[
+D(\one,\bc)=\bc\odot\bc-\bA\bc=\bPhi(\TTwoLeaves)-\bPhi(\TChainThree)=(0,\tfrac14,\tfrac12)^\top .
+\]
+By Lemma~\ref{lem:area}, the area swept by the planar path $(x^{\one},x^{\bc})$ equals the path coordinate $x^{D(\one,\bc)}$ at every time (Figure~\ref{fig:area-ees25}). At $t=3$,
+\[
+\Area(x^{\one},x^{\bc})_3=\bb^\top(\bc\odot\bc)-\bb^\top\bA\bc=\tfrac38-\tfrac18=\tfrac14,
+\]
+a combination of the classical elementary weights \eqref{eq:ees25-weights}.
+\end{example}
+
+\begin{figure}[htb]
+\centering
+\begin{tikzpicture}[x=4.6cm,y=4.6cm,font=\small,>=stealth]
+\fill[wotgreen,opacity=0.45] (0,0)--(0.5,0)--(1,0.5)--cycle;
+\draw[->,gray] (0,0)--(1.15,0) node[right]{$x^{\one}$};
+\draw[->,gray] (0,0)--(0,0.64) node[above]{$x^{\bc}$};
+\draw[gray,dashed] (0,0)--(1,0.5);
+\draw[gray!50,densely dotted] (1,0)--(1,0.5)--(0,0.5);
+\node[below] at (0.5,0) {$\tfrac12$};
+\node[below] at (1,0) {$1$};
+\node[left] at (0,0.5) {$\tfrac12$};
+\draw[->,very thick,wotblue] (0,0)--(0.5,0);
+\draw[->,very thick,wotblue] (0.5,0)--(1,0.5);
+\foreach \p in {(0,0),(0.5,0),(1,0.5)} \fill[wotblue] \p circle (1.6pt);
+\node[wotblue,below,font=\footnotesize] at (0.25,0) {$\bbeta_1$};
+\node[wotblue,below right,font=\footnotesize] at (0.75,0.25) {$\bbeta_2$};
+\node[wotblue,above right,font=\footnotesize] at (1,0.5) {$\bbeta_3$ (no motion)};
+\node[wotgreen!55!black,font=\footnotesize] at (0.52,0.15) {$\tfrac18$};
+\node[font=\footnotesize] at (0.5,-0.2) {(a) L\'evy area $\tfrac12\Area(x^{\one},x^{\bc})_3=\tfrac18$};
+\end{tikzpicture}\hfill
+\begin{tikzpicture}[x=1.75cm,y=9.2cm,font=\small,>=stealth]
+\draw[->,gray] (0,0)--(3.4,0) node[right]{$t$};
+\draw[->,gray] (0,0)--(0,0.32);
+\foreach \t in {1,2,3} {\draw[gray] (\t,0)--(\t,-0.01) node[below]{$\t$};}
+\draw[gray,dashed] (0,0.25) node[left,black]{$\tfrac14$}--(3,0.25);
+\draw[line width=4.5pt,wotgreen,opacity=0.6] (0,0)--(1,0)--(2,0.25)--(3,0.25);
+\draw[thick,wotblue,dashed] (0,0)--(1,0)--(2,0.25)--(3,0.25);
+\foreach \p in {(0,0),(1,0),(2,0.25),(3,0.25)} \fill[wotblue] \p circle (1.4pt);
+\node[wotgreen!55!black,right] at (0.05,0.19) {$\Area(x^{\one},x^{\bc})$};
+\node[wotblue,right] at (0.05,0.13) {$x^{D(\one,\bc)}$};
+\node[above,font=\footnotesize] at (2,0.255) {$\ba_3D(\one,\bc)$};
+\node[above,font=\footnotesize] at (3.05,0.255) {$\bb^\top D(\one,\bc)$};
+\node[font=\footnotesize] at (1.7,-0.1) {(b) the area is a path coordinate};
+\end{tikzpicture}
+\caption{Lemma~\ref{lem:area} for $\EESc(2,5)$. (a) The projection of the coefficient path to the $(x^{\one},x^{\bc})$-plane, with the region between the path and its chord shaded. (b) The area swept up to time $t$ (thick) coincides with the path coordinate $x^{D(\one,\bc)}$ (dashed), where $D(\one,\bc)=\bPhi(\protect\TTwoLeaves)-\bPhi(\protect\TChainThree)$.}
+\label{fig:area-ees25}
+\end{figure}
+
+% ---------------------------------------------------------------------------
+\subsection{Integration by parts}
+
+The next identity holds for any scalar paths. It is the only analytic input of the proof.
+
+\begin{lemma}[Area reduction]
+\label{lem:parts}
+Let $z_1,\ldots,z_m,y:[0,T]\to\mathbb R$ be piecewise continuously differentiable with $z_i(0)=y(0)=0$, $m\geq0$. Then, for $0\leq t\leq T$,
+\begin{equation}
+\label{eq:parts}
+(m+1)\int_0^tz_1\cdots z_m\,\mathrm dy
+=y(t)\,z_1(t)\cdots z_m(t)+\sum_{i=1}^m\int_0^t\Bigl(\prod_{j\neq i}z_j\Bigr)\mathrm d\Area(z_i,y).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+By the product rule,
+\[
+\mathrm d(y\,z_1\cdots z_m)=z_1\cdots z_m\,\mathrm dy+\sum_{i=1}^my\prod_{j\neq i}z_j\,\mathrm dz_i .
+\]
+Since $\mathrm d\Area(z_i,y)=z_i\,\mathrm dy-y\,\mathrm dz_i$,
+\[
+\sum_{i=1}^m\Bigl(\prod_{j\neq i}z_j\Bigr)\mathrm d\Area(z_i,y)=m\,z_1\cdots z_m\,\mathrm dy-\sum_{i=1}^my\prod_{j\neq i}z_j\,\mathrm dz_i .
+\]
+Adding the two identities and integrating from $0$ to $t$ gives \eqref{eq:parts}.
+\end{proof}
+
+For $m=1$ this is the familiar splitting $2\int z\,\mathrm dy=zy+\Area(z,y)$ of an iterated integral into its symmetric part and its area. In general, each integral on the right of \eqref{eq:parts} has one factor fewer than the integral on the left, at the price of integrating against an area. For the coefficient path, Lemma~\ref{lem:area} turns that area back into a path coordinate, so the reduction can be repeated until no factor remains.
+
+\begin{remark}
+\label{rem:dlpr}
+Identity \eqref{eq:parts} is the scalar form of the half-shuffle identity behind the theorem that areas of areas generate the shuffle algebra \cite[Corollary~4.8]{diehl2020areas}. That theorem expresses every signature coefficient of an arbitrary path as a polynomial in nested areas. Here it is not needed: by Lemma~\ref{lem:area} every nested area of the coefficient path is a single path coordinate, and \eqref{eq:parts} then gives the polynomials explicitly, by the recursion \eqref{eq:moment-recursion} below.
+\end{remark}
+
+\paragraph{Moment polynomials.}
+Let $M_\sigma$, $\sigma\in\mathcal T$, be indeterminates of degree $|\sigma|$. For a polynomial $Q$ in these indeterminates and a row $r\in\mathbb R^{1\times s}$, write $Q[r]$ for its value at $M_\sigma=r\bPhi(\sigma)$. In particular, $Q[\bb^\top]$ is a polynomial in the elementary weights, and $M_\sigma[x(t)]=x^{\bPhi(\sigma)}(t)$.
+
+For a monomial $\mu=M_{\sigma_1}\cdots M_{\sigma_m}$ and a tree $\sigma\in\mathcal T$, define the polynomial $\Mom(\mu;\sigma)$ by recursion on $m$:
+\begin{equation}
+\label{eq:moment-recursion}
+(m+1)\,\Mom(\mu;\sigma)=M_\sigma\,\mu+\sum_{i=1}^m\Mom\Bigl(\prod_{j\neq i}M_{\sigma_j};\ \sigma_i\curvearrowright\sigma-\sigma\curvearrowright\sigma_i\Bigr),
+\end{equation}
+where $\Mom$ is extended linearly in both arguments. For $m=0$ this reads $\Mom(1;\sigma)=M_\sigma$. The recursion involves neither $s$ nor the coefficients $(A_i,B_i)$, and $\Mom(\mu;\sigma)$ is homogeneous of degree $\deg\mu+|\sigma|$, since grafting adds the numbers of vertices.
+
+\begin{proposition}[Integrals of moments]
+\label{prop:weights}
+For every polynomial $Q$ and every linear combination $\eta$ of trees,
+\[
+\int_0^tQ[x(v)]\,\mathrm dx^{\bPhi(\eta)}_v=\Mom(Q;\eta)[x(t)],\qquad 0\leq t\leq s.
+\]
+\end{proposition}
+
+\begin{proof}
+By linearity we may take $Q=\mu=M_{\sigma_1}\cdots M_{\sigma_m}$ and $\eta=\sigma\in\mathcal T$, and argue by induction on $m$. Apply Lemma~\ref{lem:parts} to $z_i=x^{\bPhi(\sigma_i)}$ and $y=x^{\bPhi(\sigma)}$. The boundary term is $(M_\sigma\mu)[x(t)]$. By Lemma~\ref{lem:area} and \eqref{eq:grafting},
+\[
+\Area(z_i,y)=x^{D(\bPhi(\sigma_i),\bPhi(\sigma))}=x^{\bPhi(\sigma_i\curvearrowright\sigma-\sigma\curvearrowright\sigma_i)}
+\]
+on $[0,s]$, so the $i$th integral on the right of \eqref{eq:parts} is an integral of a monomial with $m-1$ factors against a path coordinate. By the induction hypothesis it equals the $i$th term of \eqref{eq:moment-recursion}, evaluated at $x(t)$.
+\end{proof}
+
+\begin{example}[Two reductions]
+\label{ex:parts-ees25}
+Since $\TChainTwo\curvearrowright\TLeaf=\TChainThree$ and $\TLeaf\curvearrowright\TChainTwo=\TTwoLeaves$, the recursion \eqref{eq:moment-recursion} with $m=1$ gives
+\begin{equation}
+\label{eq:two-reductions}
+\Mom(M_{\TChainTwo};\TLeaf)=\tfrac12\bigl(M_{\TLeaf}M_{\TChainTwo}+M_{\TChainThree}-M_{\TTwoLeaves}\bigr),
+\qquad
+\Mom(M_{\TLeaf};\TChainTwo)=\tfrac12\bigl(M_{\TLeaf}M_{\TChainTwo}+M_{\TTwoLeaves}-M_{\TChainThree}\bigr).
+\end{equation}
+By Proposition~\ref{prop:weights} these are $\int x^{\bc}\,\mathrm dx^{\one}$ and $\int x^{\one}\,\mathrm dx^{\bc}$, the areas below and to the left of the path in the $(x^{\one},x^{\bc})$-plane. Their sum is the rectangle $M_{\TLeaf}M_{\TChainTwo}$ and their difference is the area of Example~\ref{ex:area-ees25}. For $\EESc(2,5)$, the weights \eqref{eq:ees25-weights} give
+\[
+\Mom(M_{\TChainTwo};\TLeaf)[\bb^\top]=\tfrac12\bigl(\tfrac12+\tfrac18-\tfrac38\bigr)=\tfrac18,
+\qquad
+\Mom(M_{\TLeaf};\TChainTwo)[\bb^\top]=\tfrac12\bigl(\tfrac12+\tfrac38-\tfrac18\bigr)=\tfrac38,
+\]
+in agreement with Chen's identity in Example~\ref{ex:stages-ees25}. A scheme of classical order three would instead give $\frac12(\frac12+\frac16-\frac13)=\frac16$ and $\frac12(\frac12+\frac13-\frac16)=\frac13$, the values of the exact flow (Figure~\ref{fig:rectangle-ees25}).
+\end{example}
+
+\begin{figure}[htb]
+\centering
+\newcommand{\wotpanel}[5]{%
+\begin{tikzpicture}[x=4.4cm,y=4.4cm,font=\small,>=stealth]
+\fill[wotorange,opacity=0.35] #1;
+\fill[wotfill,opacity=0.45] #2;
+\draw[->,gray] (0,0)--(1.14,0) node[right]{$x^{\one}$};
+\draw[->,gray] (0,0)--(0,0.64) node[above]{$x^{\bc}$};
+\draw[gray,dashed] (1,0)--(1,0.5)--(0,0.5);
+\node[below] at (1,0) {$1$};
+\node[left] at (0,0.5) {$\tfrac12$};
+\node at (0.30,0.33) {$\TLeaf\,\TChainTwo\colon#3$};
+\node at (0.80,0.09) {$\TChainTwo\,\TLeaf\colon#4$};
+\node[font=\footnotesize] at (0.55,-0.17) {#5};
+}%
+\wotpanel{(0,0)--(0.5,0)--(1,0.5)--(0,0.5)--cycle}{(0.5,0)--(1,0.5)--(1,0)--cycle}{\tfrac38}{\tfrac18}{(a) $\CFEESc(2,5)$}
+\draw[very thick,wotblue] (0,0)--(0.5,0)--(1,0.5);
+\foreach \p in {(0,0),(0.5,0),(1,0.5)} \fill[wotblue] \p circle (1.5pt);
+\end{tikzpicture}\hfill
+\wotpanel{plot[domain=0:1,samples=60] (\x,{\x*\x/2}) -- (0,0.5) -- cycle}{plot[domain=0:1,samples=60] (\x,{\x*\x/2}) -- (1,0) -- cycle}{\tfrac13}{\tfrac16}{(b) exact flow}
+\draw[very thick,black,domain=0:1,samples=60] plot (\x,{\x*\x/2});
+\end{tikzpicture}
+\caption{The two ordered coefficients of degree three as areas. Both paths end at the corner $(M_{\protect\TLeaf},M_{\protect\TChainTwo})=(1,\frac12)$, because $\EESc(2,5)$ has classical order two, and so both split the same rectangle. They split it differently because the area between path and chord is $\frac12(M_{\protect\TTwoLeaves}-M_{\protect\TChainThree})$, which is $\frac18$ for the scheme and $\frac1{12}$ for the exact flow: a defect in the classical conditions of order three.}
+\label{fig:rectangle-ees25}
+\end{figure}
+
+% ---------------------------------------------------------------------------
+\subsection{Ordered trees}
+
+For a monomial $\mu=M_{\sigma_1}\cdots M_{\sigma_r}$ write $B_+(\mu)=B_+(\sigma_1\cdots\sigma_r)\in\mathcal T$, and extend $B_+$ linearly to polynomials. Since $(\bA\bPhi(\sigma))_i=\ba_i\bPhi(\sigma)$,
+\begin{equation}
+\label{eq:stage-substitution}
+\bigl(Q[\ba_i]\bigr)_{i=1}^s=\bPhi(B_+(Q)).
+\end{equation}
+For polynomials $Q$ and $R$ set
+\[
+Q\star R=\Mom\bigl(Q;B_+(R)\bigr),
+\]
+and define a polynomial $Q_\tau$ for every planar tree $\tau\in\Tpl$ by
+\begin{equation}
+\label{eq:ordered-polynomial}
+Q_{\TLeaf}=1,\qquad Q_{B_+(\tau_1\cdots\tau_k)}=Q_{B_+(\tau_1\cdots\tau_{k-1})}\star Q_{\tau_k}.
+\end{equation}
+By the remarks after \eqref{eq:moment-recursion}, $Q_\tau$ is homogeneous of degree $|\tau|-1$ and does not depend on $s$ or on $(A_i,B_i)$. For example, $Q_{B_+(\tau)}=M_{B_+(Q_\tau)}$, so that $Q_{\TChainTwo}=M_{\TLeaf}$ and $Q_{\TChainThree}=M_{\TChainTwo}$, and $Q_{\TTwoLeaves}=M_{\TLeaf}\star1=\frac12M_{\TLeaf}^2$.
+
+\begin{proposition}[Stage coefficients]
+\label{prop:stages}
+For every $\tau=B_+(\tau_1\cdots\tau_k)\in\Tpl$,
+\[
+S_t\bigl(\bg(\tau_1)\cdots\bg(\tau_k)\bigr)=Q_\tau[x(t)],\qquad 0\leq t\leq s.
+\]
+In particular $g_i(\tau)=Q_\tau[\ba_i]$ for $1\leq i\leq s+1$, and $\phi(\omega)=Q_{B_+(\omega)}[\bb^\top]$ for every $\omega\in\Fpl$.
+\end{proposition}
+
+\begin{proof}
+The last statement follows from the first by Lemma~\ref{lem:stages-signature} at $t=l$, since $x(l)=\ba_{l+1}$, and by \eqref{eq:cfees-pseudostage}. We prove the first by induction on $|\tau|$; for $\tau=\TLeaf$ both sides are $1$. Let $\tau=B_+(\tau_1\cdots\tau_k)$ with $k\geq1$ and put $\tau'=B_+(\tau_1\cdots\tau_{k-1})$. By the induction hypothesis for $\tau_k$ and \eqref{eq:stage-substitution}, $\bg(\tau_k)=\bPhi(\eta_k)$ with $\eta_k=B_+(Q_{\tau_k})$. By \eqref{eq:signature-recursion}, the induction hypothesis for $\tau'$, and Proposition~\ref{prop:weights},
+\[
+S_t\bigl(\bg(\tau_1)\cdots\bg(\tau_k)\bigr)
+=\int_0^tQ_{\tau'}[x(v)]\,\mathrm dx^{\bPhi(\eta_k)}_v
+=\Mom(Q_{\tau'};\eta_k)[x(t)]=(Q_{\tau'}\star Q_{\tau_k})[x(t)],
+\]
+which is $Q_\tau[x(t)]$ by \eqref{eq:ordered-polynomial}.
+\end{proof}
+
+The induction uses the stage coefficients only at the vertices, through $\bg(\tau_k)$, but the signature at every time $t$, under the integral. This is why Lemma~\ref{lem:area} is needed on all of $[0,s]$.
+
+% ---------------------------------------------------------------------------
+\subsection{The exact flow}
+
+The proof of Proposition~\ref{prop:weights} uses only Lemma~\ref{lem:parts}, Lemma~\ref{lem:area} and the definition of $\bPhi$. It therefore applies to any linear map $\bA$ on a commutative unital algebra, together with a piecewise continuously differentiable path $x$ of linear functionals starting at zero, that satisfy Lemma~\ref{lem:area}. The exact flow is of this form. Let $\bA$ act on polynomials by $(\bA u)(\rho)=\int_0^\rho u$, let $\odot$ be the ordinary product, and let $x(t)u=\int_0^tu$ for $t\in[0,1]$. Then
+\begin{equation}
+\label{eq:exact-weights}
+\bPhi(\tau)(\rho)=\frac{|\tau|\,\rho^{|\tau|-1}}{\tau!},\qquad x(t)\bPhi(\tau)=\frac{t^{|\tau|}}{\tau!},
+\end{equation}
+by induction on $\tau$. Lemma~\ref{lem:area} holds here because both sides have derivative $(\bA u)v-(\bA v)u$. Write $Q[\ex_t]$ for the value of $Q$ at $M_\sigma=x(t)\bPhi(\sigma)=t^{|\sigma|}/\sigma!$. Since $\bPhi(B_+(\mu))(\rho)=\mu[\ex_\rho]$ for each monomial $\mu$, Proposition~\ref{prop:weights} becomes
+\begin{equation}
+\label{eq:exact-star}
+(Q\star R)[\ex_t]=\int_0^tQ[\ex_v]\,R[\ex_v]\,\mathrm dv .
+\end{equation}
+
+The exact flow has coefficients $\phiex(\omega)$, $\omega\in\Fpl$, given by $\phiex(\emptyset)=1$ and
+\begin{equation}
+\label{eq:exact-character}
+\phiex(\tau_1\cdots\tau_k)=\frac{\phiex(\omega_1)\cdots\phiex(\omega_k)}{\prod_{j=1}^k(|\tau_1|+\cdots+|\tau_j|)},\qquad \tau_j=B_+(\omega_j),
+\end{equation}
+in the normalisation of Proposition~\ref{prop:frozen-expansion} \cite[Corollary~2.6]{owren2006order}. For example, $\phiex(\TLeaf)=1$ and $\phiex(\TChainTwo)=\phiex(\TLeaf\,\TLeaf)=\frac12$, recovering \eqref{eq:forest-order-two}.
+
+\begin{proposition}[The exact flow has the same polynomials]
+\label{prop:exact}
+For every $\omega\in\Fpl$ and $t\in[0,1]$, $Q_{B_+(\omega)}[\ex_t]=t^{|\omega|}\phiex(\omega)$.
+\end{proposition}
+
+\begin{proof}
+By induction on $|\omega|$; for $\omega=\emptyset$ both sides are $1$. Let $\omega=\omega'\tau_k$ with $\tau_k=B_+(\omega_k)$. By \eqref{eq:ordered-polynomial}, \eqref{eq:exact-star} and the induction hypothesis for $\omega'$ and $\omega_k$,
+\[
+Q_{B_+(\omega)}[\ex_t]=\int_0^tv^{|\omega'|}\phiex(\omega')\,v^{|\tau_k|-1}\phiex(\omega_k)\,\mathrm dv
+=\frac{t^{|\omega'|+|\tau_k|}}{|\omega'|+|\tau_k|}\,\phiex(\omega')\,\phiex(\omega_k),
+\]
+which is $t^{|\omega|}\phiex(\omega)$ by \eqref{eq:exact-character}.
+\end{proof}
+
+% ---------------------------------------------------------------------------
+\subsection{Order transfer}
+
+\begin{theorem}[Order transfer]
+\label{thm:transfer}
+Let $p\geq1$. If the Runge--Kutta method \eqref{eq:2n_rk} has classical order $p$, then $\phi(\omega)=\phiex(\omega)$ for every $\omega\in\Fpl$ with $|\omega|\leq p$. Consequently, if $\xi\in C^{p+1}$, the commutator-free method \eqref{eq:bazavov-cf-lift} has forward order $p$.
+\end{theorem}
+
+\begin{proof}
+Let $|\omega|\leq p$. The polynomial $Q_{B_+(\omega)}$ is homogeneous of degree $|\omega|$, so every indeterminate $M_\sigma$ in it has $|\sigma|\leq p$. The classical order conditions $\bb^\top\bPhi(\sigma)=1/\sigma!$, $|\sigma|\leq p$, say that $M_\sigma[\bb^\top]=M_\sigma[\ex_1]$ for these $\sigma$. Hence, by Propositions~\ref{prop:stages} and~\ref{prop:exact},
+\[
+\phi(\omega)=Q_{B_+(\omega)}[\bb^\top]=Q_{B_+(\omega)}[\ex_1]=\phiex(\omega).
+\]
+The error bound follows from Proposition~\ref{prop:frozen-expansion} as in the proof of Theorem~\ref{thm:cfees-order-main}.
+\end{proof}
+
+In particular, Theorem~\ref{thm:cosine-ees-order} and Theorem~\ref{thm:transfer} give forward order two for $\CFEESc(2,2s-1)$ for every $s\geq2$.
+
+\begin{example}[The coefficients of $\CFEESc(2,5)$ through degree three]
+\label{ex:transfer-cfees25}
+The polynomials $Q_{B_+(\omega)}$ for $|\omega|\leq3$ follow from \eqref{eq:ordered-polynomial} and \eqref{eq:two-reductions}. With $\bb^\top\one=1$, $\bb^\top\bc=\frac12$ and the weights \eqref{eq:ees25-weights}, they give
+\[
+\renewcommand{\arraystretch}{1.35}
+\begin{array}{c|c|c|c}
+\omega&Q_{B_+(\omega)}&\phi(\omega)=Q_{B_+(\omega)}[\bb^\top]&\phiex(\omega)=Q_{B_+(\omega)}[\ex_1]\\\hline
+\TLeaf&M_{\TLeaf}&1&1\\
+\TLeaf\,\TLeaf&\tfrac12M_{\TLeaf}^2&\tfrac12&\tfrac12\\
+\TChainTwo&M_{\TChainTwo}&\tfrac12&\tfrac12\\\hline
+\TLeaf\,\TLeaf\,\TLeaf&\tfrac16M_{\TLeaf}^3&\tfrac16&\tfrac16\\
+\TChainThree&M_{\TChainThree}&\tfrac18&\tfrac16\\
+\TTwoLeaves&\tfrac12M_{\TTwoLeaves}&\tfrac3{16}&\tfrac16\\
+\TChainTwo\,\TLeaf&\tfrac12\bigl(M_{\TLeaf}M_{\TChainTwo}+M_{\TChainThree}-M_{\TTwoLeaves}\bigr)&\tfrac18&\tfrac16\\
+\TLeaf\,\TChainTwo&\tfrac12\bigl(M_{\TLeaf}M_{\TChainTwo}+M_{\TTwoLeaves}-M_{\TChainThree}\bigr)&\tfrac38&\tfrac13
+\end{array}
+\]
+The first three rows are the forests of degree at most two. They contain only $M_{\TLeaf}$ and $M_{\TChainTwo}$, on which the scheme and the exact flow agree, so the lift has forward order two. The rows of degree three contain $M_{\TChainThree}$ and $M_{\TTwoLeaves}$, where classical order three fails, and every one of them except $\TLeaf\,\TLeaf\,\TLeaf$ fails with it. The values of $\phi$ agree with Table~\ref{tab:alpha-cf-ees25-x}. The last two rows are the only ones in which the order of the exponentials matters; they are the two areas of Figure~\ref{fig:rectangle-ees25}.
+\end{example}
+
+\begin{remark}[Formalisation]
+\label{rem:lean}
+Theorem~\ref{thm:transfer}, as an identity of Lie--Butcher coefficients on all ordered forests of degree at most $p$, has been checked in Lean~4 with Mathlib, for every number of stages, every order and every field of characteristic zero. The formal proof follows this section: Lemma~\ref{lem:parts} is stated for an arbitrary derivation of a commutative ring, Lemma~\ref{lem:area} is proved by the same induction on the stage, and the polynomials $\Mom(\mu;\sigma)$ and $Q_\tau$ are defined by the recursions \eqref{eq:moment-recursion} and \eqref{eq:ordered-polynomial}. The link between the Lie--Butcher coefficients and the local error, Proposition~\ref{prop:frozen-expansion}, is not part of the formalisation.
+\end{remark}
