@@ -1,5 +1,6 @@
 % Standalone wrapper for order_transfer_section.tex.
-% The main paper should \include{order_transfer_section} instead.
+% The main paper should \input{order_transfer_section} instead.
+% Change the \input below to order_transfer_section_long for the long version.
 \documentclass[11pt]{article}
 \usepackage[a4paper,margin=28mm]{geometry}
 \usepackage{amsmath,amssymb,amsthm}
@@ -21,7 +22,8 @@
 \extlabel{eq:williamson-unroll}\extlabel{eq:owren-exponential}\extlabel{eq:cfees-row-recursion}%
 \extlabel{eq:cfees-pseudostage}\extlabel{thm:cosine-ees-order}\extlabel{thm:cfees-order-main}%
 \extlabel{prop:frozen-expansion}\extlabel{eq:forest-order-two}\extlabel{eq:cosine25-tables}%
-\extlabel{tab:alpha-cf-ees25-x}%
+\extlabel{tab:alpha-cf-ees25-x}\extlabel{lem:forest-certificate}\extlabel{subsec:cfees-character-construction}%
+\extlabel{sec:cfees-order-conditions}%
 
 \input{order_transfer_section}
 
