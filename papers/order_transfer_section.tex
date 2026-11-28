@@ -46,14 +46,14 @@ We show that the commutator-free method \eqref{eq:bazavov-cf-lift} inherits the 
 
 \begin{conjecture}[\revadd{Bazavov \cite{bazavov_commutator-free_2020}}]
 \label{conj:bazavov}
-\revadd{Let $(A_i,B_i)_{i=1}^s$ be the coefficients of a $2N$-storage Runge--Kutta method \eqref{eq:2n_rk} of classical order $p$. Then the commutator-free method \eqref{eq:bazavov-cf-lift} with the same coefficients is a Lie group integrator of order $p$.}
+\revadd{Let $(A_i,B_i)_{i=1}^s$ be the coefficients of a $2N$-storage Runge--Kutta method \eqref{eq:2n_rk} of classical order $p$. Then the commutator-free method \eqref{eq:bazavov-cf-lift} with the same coefficients has forward order $p$.}
 \end{conjecture}
 
 \revadd{Bazavov \cite{bazavov_commutator-free_2020} proved this for $s=p=3$ and tested it numerically on five methods of higher order. Bazavov and Chuna \cite{bazavov2021efficient} noted that the one order condition at $p=3$ that is not classical is the condition for $2N$ storage, and added numerical tests at order four. The conjecture is stated as open in \cite{bazavov_2n-storage_2025}. Theorem~\ref{thm:transfer} proves it for all $s$ and $p$.} In particular, forward order two of $\mathrm{CF\text{-}EES}_{\mathrm c}(2,2s-1)$ follows from Theorem~\ref{thm:cosine-ees-order} for every $s\geq2$, without the computation in Lemma~\ref{lem:forest-certificate}.
 
 \revdel{The proof has three ingredients: the Lie--Butcher coefficients are the signature of a piecewise-linear path through the rows of the tableau (Lemma~\ref{lem:stages-signature}); for Williamson coefficients, signed areas of this path are again coordinates of the path (Lemma~\ref{lem:area}); and integration by parts trades a factor of an iterated integral for a signed area (Lemma~\ref{lem:parts}). In short, the order of the exponentials enters the coefficients only through signed areas, and for Williamson coefficients those areas are classical elementary weights, so the ordered conditions carry no information beyond the classical ones.}
 
-\revadd{\emph{Sketch of the proof.} The exponentials of the method trace a piecewise-linear path through the rows of the tableau, and the Lie--Butcher coefficient of a forest is an iterated integral along this path (Lemma~\ref{lem:stages-signature}). The coefficient of a single tree depends only on the endpoint of the path and is a classical elementary weight. The coefficient of a forest depends also on the order in which the path is traversed. Changing that order changes the integral by a signed area, and for Williamson coefficients every such area is again a coordinate of the path (Lemma~\ref{lem:area}). This fails for general coefficients (Example~\ref{ex:heun}). Integration by parts then reduces each coefficient to a polynomial in classical elementary weights that depends only on the forest (Lemma~\ref{lem:parts}). The exact flow gives the same polynomial at the exact weights, so the two agree up to the classical order.} Figure~\ref{fig:transfer-ees25} and Example~\ref{ex:transfer-cfees25} illustrate this for $\mathrm{CF\text{-}EES}(2,5)$.
+\revadd{\emph{Sketch of the proof.} The exponentials of the method trace a piecewise-linear path through the rows of the tableau, and the Lie--Butcher coefficient of a forest is an iterated integral along this path (Lemma~\ref{lem:stages-signature}). The coefficient of a single tree depends only on the endpoint of the path and is a classical elementary weight. The coefficient of a forest depends also on the order in which the path is traversed. Changing that order changes the integral by a signed area, and for Williamson coefficients every such area is again a coordinate of the path (Lemma~\ref{lem:area}). \revdel{This fails for general coefficients}\revadd{Only Williamson coefficients have this property} (Example~\ref{ex:heun}). Integration by parts then reduces each coefficient to a polynomial in classical elementary weights that depends only on the forest (Lemma~\ref{lem:parts}). The exact flow gives the same polynomial at the exact weights, so the two agree up to the classical order.} Figure~\ref{fig:transfer-ees25} and Example~\ref{ex:transfer-cfees25} illustrate this for $\mathrm{CF\text{-}EES}(2,5)$.
 
 \subsection{The coefficient path}
 
@@ -70,7 +70,7 @@ S_t(u_1\cdots u_m)=\int_{0<t_1<\cdots<t_m<t}\mathrm dx^{u_1}_{t_1}\cdots\mathrm 
 \end{equation}
 for the signature of $x$ paired with $u_1\otimes\cdots\otimes u_m$. Over a single segment this is $\frac1{m!}\prod_r\bbeta_lu_r$, and Chen's identity \revadd{\cite{chen1957integration}} assembles several segments\revadd{ \cite[Corollary~1.23]{chevyrev2016primer}}.
 
-For $\tau\in\mathcal T^{\mathrm{pl}}$ let $\bg(\tau)=(g_1(\tau),\ldots,g_s(\tau))^\top$ collect the stage coefficients of Section~\ref{subsec:cfees-character-construction}. Then $\mathcal V_l(\tau)=\bbeta_l\bg(\tau)$ in \eqref{eq:owren-exponential} is the increment of $x^{\bg(\tau)}$ over the $l$th segment\revdel{, so each exponential is one straight segment}. \revadd{Paths of characters on planar forests are the planarly branched rough paths of \cite{curry2020planarly}. The path $x$ is a piecewise-linear example.}
+For $\tau\in\mathcal T^{\mathrm{pl}}$ let $\bg(\tau)=(g_1(\tau),\ldots,g_s(\tau))^\top$ collect the stage coefficients of Section~\ref{subsec:cfees-character-construction}. Then $\mathcal V_l(\tau)=\bbeta_l\bg(\tau)$ in \eqref{eq:owren-exponential} is the increment of $x^{\bg(\tau)}$ over the $l$th segment\revdel{, so each exponential is one straight segment}. \revadd{Paths of characters on planar forests are the planarly branched rough paths of \cite{curry2020planarly}.}\revdel{ The path $x$ is a piecewise-linear example.}\revadd{ Lemma~\ref{lem:stages-signature} writes the character $\phi$ through the signature of $x$.}
 
 \begin{lemma}[Lie--Butcher coefficients as signatures]
 \label{lem:stages-signature}
@@ -148,7 +148,7 @@ For scalar paths $f,g$ vanishing at zero, write $\Area(f,g)_t=\int_0^tf\,\mathrm
 
 \begin{lemma}[\revdel{Areas are path coordinates }\revadd{Area identity}]
 \label{lem:area}
-For all $u,v\in\mathbb R^s$, $\Area(x^u,x^v)=x^{D(u,v)}$ on $[0,s]$.
+\revadd{If the rows satisfy \eqref{eq:williamson-rows}, then f}\revdel{F}or all $u,v\in\mathbb R^s$, $\Area(x^u,x^v)=x^{D(u,v)}$ on $[0,s]$.
 \end{lemma}
 
 \revdel{The reason is the two-register recurrence. By \eqref{eq:williamson-rows}, the direction $\bw_i$ of the $i$th segment is the previous direction, rescaled, plus the coordinate row $\mathbf e_i^\top$. The previous direction is also how the base point of the segment has just moved, and a step parallel to the displacement of its base point sweeps no additional area. The coordinate row $\mathbf e_i^\top$ reads off the $i$th stage, where the identity is the definition of $D$.}
