@@ -37,6 +37,24 @@ exact-flow specialization. It holds for every stage count and order, over any
 field of characteristic zero, allows zero coefficients, and uses only the
 standard Lean axioms (checked in the file by `#guard_msgs`).
 
+Antisymmetric order transfers the same way, by
+[`BSeries.williamson_antisym_order_transfer`](BSeries/LieButcher/WilliamsonAntisym.lean):
+
+```lean
+theorem williamson_antisym_order_transfer {s : ℕ} {K : Type*} [Field K] [CharZero K]
+    [Invertible (2 : K)] (ls : RungeKutta.LowStorage s K) {m : ℕ}
+    (h : ForestAlgebra.Character.HasAntisymOrder
+      (Series.toCharacter (RungeKutta.series ls.toRK)) m) :
+    LSSeries.HasPlanarAntisymOrder (RungeKutta.LowStorage.methodChar ls) m
+```
+
+The roundtrip `Φ_{-h} ∘ Φ_h` is again a Williamson scheme
+(`LowStorage.append`), and composing commutator-free methods is the MKW
+convolution of their Lie–Butcher series
+([`CommutatorFreeMethod.series_compose`](BSeries/LieButcher/CommutatorFreeCompose.lean)).
+The antisymmetric orders five and seven of `CF-EES(2,5;x)` and
+`CF-EES(2,7;(2-√2)/4)` follow from the classical `EES` results.
+
 ## Building
 
 Lake fetches the pinned

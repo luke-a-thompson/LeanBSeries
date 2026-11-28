@@ -156,7 +156,7 @@ theorem methodChar_nil [Field R] {s : ℕ} (ls : LowStorage s R) :
     methodChar ls [] = 1 :=
   flowChar_nil ls s
 
-private theorem list_sum_range_eq {M : Type*} [AddCommMonoid M] :
+theorem list_sum_range_eq {M : Type*} [AddCommMonoid M] :
     ∀ (n : ℕ) (f : ℕ → M),
       ((List.range n).map f).sum = ∑ m ∈ Finset.range n, f m
   | 0, f => rfl
@@ -219,7 +219,7 @@ In general the method character reproduces the Runge–Kutta elementary
 weights of the induced tableau on the bullet and the two-chain, which
 yields the planar order-two condition for a whole family at once. -/
 
-private theorem sum_range_dite_eq_sum_univ {M : Type*} [AddCommMonoid M]
+theorem sum_range_dite_eq_sum_univ {M : Type*} [AddCommMonoid M]
     {s : ℕ} (f : Fin s → M) :
     (∑ m ∈ Finset.range s, if h : m < s then f ⟨m, h⟩ else 0) = ∑ m, f m := by
   rw [← Fin.sum_univ_eq_sum_range (fun m => if h : m < s then f ⟨m, h⟩

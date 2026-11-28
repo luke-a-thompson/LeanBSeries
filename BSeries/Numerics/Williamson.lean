@@ -393,7 +393,7 @@ theorem toCommutatorFree_stepExps (ls : LowStorage s R) :
     ls.toCommutatorFree.stepExps = (List.finRange s).map fun m => ls.beta m :=
   rfl
 
-private theorem sum_map_filter_finRange {E : Type w} [AddCommMonoid E]
+theorem sum_map_filter_finRange {E : Type w} [AddCommMonoid E]
     (i : Fin s) (f : Fin s → E) :
     ((((List.finRange s).filter (fun m => m < i)).map f).sum) =
       ∑ m ∈ Finset.Iio i, f m := by

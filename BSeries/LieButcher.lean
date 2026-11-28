@@ -8,3 +8,5 @@ import BSeries.LieButcher.ForestOrder
 import BSeries.LieButcher.Order
 import BSeries.LieButcher.CommutatorFreeSeries
 import BSeries.LieButcher.WilliamsonOrderTransfer
+import BSeries.LieButcher.CommutatorFreeCompose
+import BSeries.LieButcher.WilliamsonAntisym
