@@ -68,7 +68,7 @@ By \eqref{eq:williamson-unroll}, the rows $\ba_i$ of the Butcher matrix $\bA=(a_
 S_t(u_1\cdots u_m)=\int_{0<t_1<\cdots<t_m<t}\mathrm dx^{u_1}_{t_1}\cdots\mathrm dx^{u_m}_{t_m}
 =\int_0^tS_v(u_1\cdots u_{m-1})\,\mathrm dx^{u_m}_v,\qquad S_t(\emptyset)=1,
 \end{equation}
-for the signature of $x$ paired with $u_1\otimes\cdots\otimes u_m$. Over a single segment this is $\frac1{m!}\prod_r\bbeta_lu_r$, and Chen's identity \revadd{\cite{chen1957integration}} assembles several segments.
+for the signature of $x$ paired with $u_1\otimes\cdots\otimes u_m$. Over a single segment this is $\frac1{m!}\prod_r\bbeta_lu_r$, and Chen's identity \revadd{\cite{chen1957integration}} assembles several segments\revadd{ \cite[Corollary~1.23]{chevyrev2016primer}}.
 
 For $\tau\in\mathcal T^{\mathrm{pl}}$ let $\bg(\tau)=(g_1(\tau),\ldots,g_s(\tau))^\top$ collect the stage coefficients of Section~\ref{subsec:cfees-character-construction}. Then $\mathcal V_l(\tau)=\bbeta_l\bg(\tau)$ in \eqref{eq:owren-exponential} is the increment of $x^{\bg(\tau)}$ over the $l$th segment\revdel{, so each exponential is one straight segment}. \revadd{Paths of characters on planar forests are the planarly branched rough paths of \cite{curry2020planarly}. The path $x$ is a piecewise-linear example.}
 
@@ -153,7 +153,7 @@ For all $u,v\in\mathbb R^s$, $\Area(x^u,x^v)=x^{D(u,v)}$ on $[0,s]$.
 
 \revdel{The reason is the two-register recurrence. By \eqref{eq:williamson-rows}, the direction $\bw_i$ of the $i$th segment is the previous direction, rescaled, plus the coordinate row $\mathbf e_i^\top$. The previous direction is also how the base point of the segment has just moved, and a step parallel to the displacement of its base point sweeps no additional area. The coordinate row $\mathbf e_i^\top$ reads off the $i$th stage, where the identity is the definition of $D$.}
 
-\revadd{The proof is an induction on the segment. By \eqref{eq:williamson-rows}, $\bw_i$ is a multiple of $\bw_{i-1}$ plus $\mathbf e_i^\top$, and for $\mathbf e_i^\top$ the identity is the definition of $D$.}
+\revdel{The proof is an induction on the segment. By \eqref{eq:williamson-rows}, $\bw_i$ is a multiple of $\bw_{i-1}$ plus $\mathbf e_i^\top$, and for $\mathbf e_i^\top$ the identity is the definition of $D$.}
 
 \begin{proof}
 On the $i$th segment, $x=\ba_i+\theta\bbeta_i$ with $\theta\in[0,1]$, so the terms in $\theta$ cancel:
@@ -161,7 +161,7 @@ On the $i$th segment, $x=\ba_i+\theta\bbeta_i$ with $\theta\in[0,1]$, so the ter
 x^u\,\mathrm dx^v-x^v\,\mathrm dx^u
 =\bigl((\ba_iu)(\bbeta_iv)-(\ba_iv)(\bbeta_iu)\bigr)\mathrm d\theta.
 \]
-Since $\mathrm dx^{D(u,v)}=\bbeta_i D(u,v)\,\mathrm d\theta$ and both sides of the lemma vanish at $t=0$, it suffices to prove
+Since $\mathrm dx^{D(u,v)}=\bbeta_i D(u,v)\,\mathrm d\theta$ and both sides \revdel{of the lemma }vanish at $t=0$, \revdel{it suffices to prove}\revadd{the lemma is equivalent to}
 \begin{equation}
 \label{eq:segment-area}
 r\,D(u,v)=(\ba_iu)(rv)-(\ba_iv)(ru)
@@ -169,7 +169,7 @@ r\,D(u,v)=(\ba_iu)(rv)-(\ba_iv)(ru)
 for $r=\bbeta_i$, or equivalently for $r=\bw_i$. Both sides are linear in $r$, and $r=\mathbf e_i^\top$ satisfies \eqref{eq:segment-area} because $(\bA u)_i=\ba_iu$\revdel{; this}\revadd{. This} settles $i=1$. For $i\geq2$, assume \eqref{eq:segment-area} for $r=\bw_{i-1}$ with $\ba_{i-1}$ in place of $\ba_i$. Replacing $\ba_{i-1}$ by $\ba_i=\ba_{i-1}+B_{i-1}\bw_{i-1}$ adds $B_{i-1}\bigl((\bw_{i-1}u)(\bw_{i-1}v)-(\bw_{i-1}v)(\bw_{i-1}u)\bigr)=0$, so $r=\bw_{i-1}$ also satisfies \eqref{eq:segment-area}. Linearity and \eqref{eq:williamson-rows} give it for $\bw_i$.
 \end{proof}
 
-This is the only place where the Williamson structure \eqref{eq:williamson-rows} is used. The identity holds on all of $[0,s]$, not only at the vertices, so it can be used under an integral sign (Figure~\ref{fig:area-coordinate}(a)).
+\revdel{This is the only place where the Williamson structure \eqref{eq:williamson-rows} is used. }\revadd{Conversely, since $a_{i,i-1}=\beta_{i-1,i-1}$, \eqref{eq:segment-area} with $r=\bbeta_i$, $u=\mathbf e_k$, $v=\mathbf e_{i-1}$ reads $\beta_{i-1,i-1}\beta_{ik}=\beta_{i,i-1}\beta_{i-1,k}$ for $k<i-1$. If $a_{i+1,i}\neq0$ for $i<s$ and $b_s\neq0$, this makes $\bbeta_i/\beta_{ii}$ a multiple of $\bbeta_{i-1}/\beta_{i-1,i-1}$ plus $\mathbf e_i^\top$, which is \eqref{eq:williamson-rows}. So Lemma~\ref{lem:area} characterises \eqref{eq:williamson-rows}, which is used nowhere else. }The identity holds on all of $[0,s]$, \revdel{not only at the vertices, }so it can be used under an integral sign (Figure~\ref{fig:area-coordinate}(a)).
 
 \begin{example}[\revdel{The Williamson structure is needed }\revadd{Heun's tableau}]
 \label{ex:heun}
