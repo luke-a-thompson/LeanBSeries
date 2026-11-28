@@ -36,7 +36,7 @@
 \section{Forward order for general Williamson coefficients}
 \label{sec:order-transfer}
 
-We show that the commutator-free method \eqref{eq:bazavov-cf-lift} inherits the classical order of the Runge--Kutta method \eqref{eq:2n_rk}, for arbitrary real coefficients $(A_i,B_i)_{i=1}^s$ and every order $p$. In particular, forward order two of $\mathrm{CF\text{-}EES}_{\mathrm c}(2,2s-1)$ follows from Theorem~\ref{thm:cosine-ees-order} for every $s\geq2$, without the computation in Lemma~\ref{lem:forest-certificate}. The proof has three ingredients: the Lie--Butcher coefficients are the signature of a piecewise-linear path through the rows of the tableau (Lemma~\ref{lem:stages-signature}); for Williamson coefficients, signed areas of this path are again coordinates of the path (Lemma~\ref{lem:area}); and integration by parts trades a factor of an iterated integral for a signed area (Lemma~\ref{lem:parts}). Figure~\ref{fig:transfer-ees25} and Example~\ref{ex:transfer-cfees25} illustrate them for $\mathrm{CF\text{-}EES}(2,5)$.
+We show that the commutator-free method \eqref{eq:bazavov-cf-lift} inherits the classical order of the Runge--Kutta method \eqref{eq:2n_rk}, for arbitrary real coefficients $(A_i,B_i)_{i=1}^s$ and every order $p$. In particular, forward order two of $\mathrm{CF\text{-}EES}_{\mathrm c}(2,2s-1)$ follows from Theorem~\ref{thm:cosine-ees-order} for every $s\geq2$, without the computation in Lemma~\ref{lem:forest-certificate}. The proof has three ingredients: the Lie--Butcher coefficients are the signature of a piecewise-linear path through the rows of the tableau (Lemma~\ref{lem:stages-signature}); for Williamson coefficients, signed areas of this path are again coordinates of the path (Lemma~\ref{lem:area}); and integration by parts trades a factor of an iterated integral for a signed area (Lemma~\ref{lem:parts}). In short, the order of the exponentials enters the coefficients only through signed areas, and for Williamson coefficients those areas are classical elementary weights, so the ordered conditions carry no information beyond the classical ones. Figure~\ref{fig:transfer-ees25} and Example~\ref{ex:transfer-cfees25} illustrate this for $\mathrm{CF\text{-}EES}(2,5)$.
 
 \subsection{The coefficient path}
 
@@ -68,7 +68,53 @@ In particular, $\phi(\tau_1\cdots\tau_k)=S_s(\bg(\tau_1)\cdots\bg(\tau_k))$.
 By the preceding remark, \eqref{eq:owren-exponential} is the signature of the $l$th segment and \eqref{eq:cfees-row-recursion} is Chen's identity for appending it. Both sides equal $\varepsilon(\tau_1\cdots\tau_k)$ when $l=0$.
 \end{proof}
 
-For a single tree this gives $\bg(B_+(\tau))=\bA\bg(\tau)$, so that $\bg(\TChainTwo)=\bA\one=\bc$ and $\phi(\tau)=\bb^\top\bg(\tau)$, as in the proof of Lemma~\ref{lem:forest-certificate}. The order of the exponentials matters only when different trees appear: in general $S_l(\bc\,\one)\neq S_l(\one\,\bc)$.
+For a single tree this gives $\bg(B_+(\tau))=\bA\bg(\tau)$, so that $\bg(\TChainTwo)=\bA\one=\bc$ and $\phi(\tau)=\bb^\top\bg(\tau)$, as in the proof of Lemma~\ref{lem:forest-certificate}. The order of the exponentials matters only when different trees appear: in general $S_l(\bc\,\one)\neq S_l(\one\,\bc)$. A single tree sees only where the path ends, whereas two different trees see the route it takes. In Figure~\ref{fig:transfer-ees25}, $S_3(\bc\,\one)=\int x^{\bc}\,\mathrm dx^{\one}$ and $S_3(\one\,\bc)=\int x^{\one}\,\mathrm dx^{\bc}$ are the areas below and to the left of the projected path. Their sum is the rectangle $x^{\one}x^{\bc}$, fixed by the endpoint, but each depends on the route, through the area enclosed between the path and its chord.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x={(3.3cm,0cm)},y={(0cm,2.25cm)},z={(1.5cm,1.0cm)},font=\footnotesize,>=stealth]
+\coordinate (a1) at (0,0,0);
+\coordinate (a2) at (1/2,0,0);
+\coordinate (a3) at (0,1,0);
+\coordinate (b) at (1/4,1/2,1/4);
+\coordinate (bshadow) at (1/4,1/2,0);
+\draw[->,gray!65] (-0.1,0,0)--(0.8,0,0) node[right] {$x_1$};
+\draw[->,gray!65] (a1)--(0,1.2,0) node[above] {$x_2$};
+\draw[->,gray!65] (a1)--(0,0,0.34) node[right=-1pt] {$x_3$};
+\draw[gray!55,densely dotted] (b)--(bshadow);
+\draw[->,very thick,wotblue] (a1)--(a2) node[midway,below] {$\bbeta_1$};
+\draw[->,very thick,wotblue] (a2)--(a3) node[pos=0.36,above right=-1pt] {$\bbeta_2$};
+\draw[->,very thick,wotblue] (a3)--(b) node[midway,above right=-2pt] {$\bbeta_3$};
+\foreach \p in {a1,a2,a3,b} \fill[wotblue] (\p) circle (1.5pt);
+\node[below left=-1pt] at (a1) {$\ba_1$};
+\node[below right=-1pt] at (a2) {$\ba_2$};
+\node[left] at (a3) {$\ba_3$};
+\node[right] at (b) {$\bb^\top$};
+\node at (0.33,-0.33,0) {(a) coefficient path};
+\end{tikzpicture}\hfill
+\newcommand{\wotpanel}[5]{%
+\begin{tikzpicture}[x=3.1cm,y=3.1cm,font=\footnotesize,>=stealth]
+\fill[wotorange,opacity=0.35] #1;
+\fill[wotfill,opacity=0.45] #2;
+\draw[->,gray] (0,0)--(1.13,0) node[right]{$x^{\one}$};
+\draw[->,gray] (0,0)--(0,0.64) node[above]{$x^{\bc}$};
+\draw[gray,dashed] (1,0)--(1,0.5)--(0,0.5);
+\node[below] at (1,0) {$1$};
+\node[left] at (0,0.5) {$\tfrac12$};
+\node at (0.29,0.34) {$\TLeaf\,\TChainTwo\colon#3$};
+\node at (0.80,0.09) {$\TChainTwo\,\TLeaf\colon#4$};
+\node at (0.55,-0.24) {#5};
+}%
+\wotpanel{(0,0)--(0.5,0)--(1,0.5)--(0,0.5)--cycle}{(0.5,0)--(1,0.5)--(1,0)--cycle}{\tfrac38}{\tfrac18}{(b) $\mathrm{CF\text{-}EES}(2,5)$}
+\draw[very thick,wotblue] (0,0)--(0.5,0)--(1,0.5);
+\foreach \p in {(0,0),(0.5,0),(1,0.5)} \fill[wotblue] \p circle (1.4pt);
+\end{tikzpicture}\hfill
+\wotpanel{plot[domain=0:1,samples=60] (\x,{\x*\x/2}) -- (0,0.5) -- cycle}{plot[domain=0:1,samples=60] (\x,{\x*\x/2}) -- (1,0) -- cycle}{\tfrac13}{\tfrac16}{(c) exact flow}
+\draw[very thick,black,domain=0:1,samples=60] plot (\x,{\x*\x/2});
+\end{tikzpicture}
+\caption{(a) The coefficient path of $\mathrm{EES}_{\mathrm c}(2,5)$ in $\mathbb R^{1\times3}$: it visits the rows of $\bA$ and ends at $\bb^\top$, one segment per exponential. (b) Its projection to the $(x^{\one},x^{\bc})$-plane; the areas to the left of and below the path are the coefficients $\phi(\protect\TLeaf\,\protect\TChainTwo)$ and $\phi(\protect\TChainTwo\,\protect\TLeaf)$. (c) The same for the exact flow. Both paths end at the same corner because the scheme has classical order two; they split the rectangle differently because it does not have order three.}
+\label{fig:transfer-ees25}
+\end{figure}
 
 \subsection{Areas and integration by parts}
 
@@ -87,6 +133,8 @@ For scalar paths $f,g$ vanishing at zero, write $\Area(f,g)_t=\int_0^tf\,\mathrm
 \label{lem:area}
 For all $u,v\in\mathbb R^s$, $\Area(x^u,x^v)=x^{D(u,v)}$ on $[0,s]$.
 \end{lemma}
+
+The reason is the two-register recurrence. By \eqref{eq:williamson-rows}, the direction $\bw_i$ of the $i$th segment is the previous direction, rescaled, plus the coordinate row $\mathbf e_i^\top$. The previous direction is also how the base point of the segment has just moved, and a step parallel to the displacement of its base point sweeps no additional area. The coordinate row $\mathbf e_i^\top$ reads off the $i$th stage, where the identity is the definition of $D$.
 
 \begin{proof}
 On the $i$th segment, $x=\ba_i+\theta\bbeta_i$ with $\theta\in[0,1]$, so the terms in $\theta$ cancel:
@@ -155,7 +203,7 @@ Let $z_1,\ldots,z_m,y:[0,T]\to\mathbb R$ be piecewise continuously differentiabl
 Add the product rule $\mathrm d(y\prod_jz_j)=\prod_jz_j\,\mathrm dy+\sum_iy\prod_{j\neq i}z_j\,\mathrm dz_i$ to the sum over $i$ of $\prod_{j\neq i}z_j\,\mathrm d\Area(z_i,y)=\prod_jz_j\,\mathrm dy-y\prod_{j\neq i}z_j\,\mathrm dz_i$, and integrate.
 \end{proof}
 
-Each integral on the right of \eqref{eq:parts} has one factor fewer than the integral on the left, at the price of integrating against an area; for the coefficient path, Lemma~\ref{lem:area} turns that area back into a path coordinate. To record the result, let $M_\sigma$, $\sigma\in\mathcal T$, be indeterminates of degree $|\sigma|$, and for a polynomial $Q$ and a row $r\in\mathbb R^{1\times s}$ write $Q[r]$ for its value at $M_\sigma=r\bPhi(\sigma)$. For a monomial $\mu=M_{\sigma_1}\cdots M_{\sigma_m}$ and $\sigma\in\mathcal T$, define the polynomial $\Mom(\mu;\sigma)$ by recursion on $m$,
+Each integral on the right of \eqref{eq:parts} has one factor fewer than the integral on the left, at the price of integrating against an area; for the coefficient path, Lemma~\ref{lem:area} turns that area back into a path coordinate. To record the result, let $M_\sigma$, $\sigma\in\mathcal T$, be indeterminates of degree $|\sigma|$, and for a polynomial $Q$ and a row $r\in\mathbb R^{1\times s}$ write $Q[r]$ for its value at $M_\sigma=r\bPhi(\sigma)$. Thus $M_\sigma[x(t)]=x^{\bPhi(\sigma)}(t)$ is the projection of the path onto the elementary weight vector of $\sigma$, and $M_\sigma[\bb^\top]$ is the classical elementary weight. For a monomial $\mu=M_{\sigma_1}\cdots M_{\sigma_m}$ and $\sigma\in\mathcal T$, define the polynomial $\Mom(\mu;\sigma)$ by recursion on $m$,
 \begin{equation}
 \label{eq:moment-recursion}
 (m+1)\,\Mom(\mu;\sigma)=M_\sigma\,\mu+\sum_{i=1}^m\Mom\Bigl(\prod_{j\neq i}M_{\sigma_j};\ \sigma_i\curvearrowright\sigma-\sigma\curvearrowright\sigma_i\Bigr),
@@ -186,7 +234,11 @@ Set $Q\star R=\Mom(Q;B_+(R))$ and define $Q_\tau$ for $\tau\in\mathcal T^{\mathr
 \label{eq:ordered-polynomial}
 Q_{\TLeaf}=1,\qquad Q_{B_+(\tau_1\cdots\tau_k)}=Q_{B_+(\tau_1\cdots\tau_{k-1})}\star Q_{\tau_k}.
 \end{equation}
-Then $Q_\tau$ is homogeneous of degree $|\tau|-1$ and involves neither $s$ nor $(A_i,B_i)$.
+By Proposition~\ref{prop:weights} and \eqref{eq:stage-substitution}, $Q\star R$ is the polynomial for the integral of the moments $Q$ against the stage values of $R$:
+\[
+(Q\star R)[x(t)]=\int_0^tQ[x(v)]\,\mathrm dx^u_v,\qquad u=\bigl(R[\ba_i]\bigr)_{i=1}^s .
+\]
+Thus \eqref{eq:ordered-polynomial} builds an ordered tree one child at a time, and each new child is one more integration, as in \eqref{eq:signature-recursion}. The polynomial $Q_\tau$ is homogeneous of degree $|\tau|-1$ and involves neither $s$ nor $(A_i,B_i)$.
 
 \begin{proposition}[Stage coefficients]
 \label{prop:stages}
@@ -203,12 +255,12 @@ S_t\bigl(\bg(\tau_1)\cdots\bg(\tau_k)\bigr)
 which is $Q_\tau[x(t)]$ by \eqref{eq:ordered-polynomial}.
 \end{proof}
 
-The exact flow has the same structure. Its coefficients $\phiex(\omega)$, $\omega\in\mathcal F^{\mathrm{pl}}$, in the normalisation of Proposition~\ref{prop:frozen-expansion}, are given by $\phiex(\emptyset)=1$ and \cite[Corollary~2.6]{owren2006order}
+It remains to compare with the exact flow, whose coefficients $\phiex(\omega)$, $\omega\in\mathcal F^{\mathrm{pl}}$, in the normalisation of Proposition~\ref{prop:frozen-expansion}, are given by $\phiex(\emptyset)=1$ and \cite[Corollary~2.6]{owren2006order}
 \begin{equation}
 \label{eq:exact-character}
 \phiex(\tau_1\cdots\tau_k)=\frac{\phiex(\omega_1)\cdots\phiex(\omega_k)}{\prod_{j=1}^k(|\tau_1|+\cdots+|\tau_j|)},\qquad \tau_j=B_+(\omega_j),
 \end{equation}
-which reduces to \eqref{eq:forest-order-two} in degree two. Let $\bA$ act on polynomials by $(\bA u)(\rho)=\int_0^\rho u$, let $\odot$ be the ordinary product, and let $x(t)u=\int_0^tu$ for $t\in[0,1]$. Then $x(t)\bPhi(\tau)=t^{|\tau|}/\tau!$ by induction on $\tau$, and Lemma~\ref{lem:area} holds because both sides have derivative $(\bA u)v-(\bA v)u$. The proof of Proposition~\ref{prop:weights} uses nothing else. Write $Q[\ex_t]$ for the value of $Q$ at $M_\sigma=t^{|\sigma|}/\sigma!$. Since $\bPhi(B_+(\mu))(\rho)=\mu[\ex_\rho]$ for each monomial $\mu$, Proposition~\ref{prop:weights} reads
+which reduces to \eqref{eq:forest-order-two} in degree two. The exact flow is another path of the same kind, with the stage index replaced by a continuous variable $\rho\in[0,1]$: vectors $u\in\mathbb R^s$ become polynomials $u(\rho)$, the matrix $\bA$ becomes integration, $(\bA u)(\rho)=\int_0^\rho u$, the product $\odot$ becomes the ordinary product, and the path through the rows of $\bA$ becomes $x(t)u=\int_0^tu$ for $t\in[0,1]$. Then $x(t)\bPhi(\tau)=t^{|\tau|}/\tau!$ by induction on $\tau$, and Lemma~\ref{lem:area} holds because both sides have derivative $(\bA u)v-(\bA v)u$. The proof of Proposition~\ref{prop:weights} uses nothing else. Write $Q[\ex_t]$ for the value of $Q$ at $M_\sigma=t^{|\sigma|}/\sigma!$. Since $\bPhi(B_+(\mu))(\rho)=\mu[\ex_\rho]$ for each monomial $\mu$, Proposition~\ref{prop:weights} reads
 \begin{equation}
 \label{eq:exact-star}
 (Q\star R)[\ex_t]=\int_0^tQ[\ex_v]\,R[\ex_v]\,\mathrm dv .
@@ -238,52 +290,6 @@ Let $|\omega|\leq p$. The polynomial $Q_{B_+(\omega)}$ is homogeneous of degree 
 $\phi(\omega)=Q_{B_+(\omega)}[\bb^\top]=Q_{B_+(\omega)}[\ex_1]=\phiex(\omega)$.
 The error bound follows from Proposition~\ref{prop:frozen-expansion} as in the proof of Theorem~\ref{thm:cfees-order-main}.
 \end{proof}
-
-\begin{figure}[htbp]
-\centering
-\begin{tikzpicture}[x={(3.3cm,0cm)},y={(0cm,2.25cm)},z={(1.5cm,1.0cm)},font=\footnotesize,>=stealth]
-\coordinate (a1) at (0,0,0);
-\coordinate (a2) at (1/2,0,0);
-\coordinate (a3) at (0,1,0);
-\coordinate (b) at (1/4,1/2,1/4);
-\coordinate (bshadow) at (1/4,1/2,0);
-\draw[->,gray!65] (-0.1,0,0)--(0.8,0,0) node[right] {$x_1$};
-\draw[->,gray!65] (a1)--(0,1.2,0) node[above] {$x_2$};
-\draw[->,gray!65] (a1)--(0,0,0.34) node[right=-1pt] {$x_3$};
-\draw[gray!55,densely dotted] (b)--(bshadow);
-\draw[->,very thick,wotblue] (a1)--(a2) node[midway,below] {$\bbeta_1$};
-\draw[->,very thick,wotblue] (a2)--(a3) node[pos=0.36,above right=-1pt] {$\bbeta_2$};
-\draw[->,very thick,wotblue] (a3)--(b) node[midway,above right=-2pt] {$\bbeta_3$};
-\foreach \p in {a1,a2,a3,b} \fill[wotblue] (\p) circle (1.5pt);
-\node[below left=-1pt] at (a1) {$\ba_1$};
-\node[below right=-1pt] at (a2) {$\ba_2$};
-\node[left] at (a3) {$\ba_3$};
-\node[right] at (b) {$\bb^\top$};
-\node at (0.33,-0.33,0) {(a) coefficient path};
-\end{tikzpicture}\hfill
-\newcommand{\wotpanel}[5]{%
-\begin{tikzpicture}[x=3.1cm,y=3.1cm,font=\footnotesize,>=stealth]
-\fill[wotorange,opacity=0.35] #1;
-\fill[wotfill,opacity=0.45] #2;
-\draw[->,gray] (0,0)--(1.13,0) node[right]{$x^{\one}$};
-\draw[->,gray] (0,0)--(0,0.64) node[above]{$x^{\bc}$};
-\draw[gray,dashed] (1,0)--(1,0.5)--(0,0.5);
-\node[below] at (1,0) {$1$};
-\node[left] at (0,0.5) {$\tfrac12$};
-\node at (0.29,0.34) {$\TLeaf\,\TChainTwo\colon#3$};
-\node at (0.80,0.09) {$\TChainTwo\,\TLeaf\colon#4$};
-\node at (0.55,-0.24) {#5};
-}%
-\wotpanel{(0,0)--(0.5,0)--(1,0.5)--(0,0.5)--cycle}{(0.5,0)--(1,0.5)--(1,0)--cycle}{\tfrac38}{\tfrac18}{(b) $\mathrm{CF\text{-}EES}(2,5)$}
-\draw[very thick,wotblue] (0,0)--(0.5,0)--(1,0.5);
-\foreach \p in {(0,0),(0.5,0),(1,0.5)} \fill[wotblue] \p circle (1.4pt);
-\end{tikzpicture}\hfill
-\wotpanel{plot[domain=0:1,samples=60] (\x,{\x*\x/2}) -- (0,0.5) -- cycle}{plot[domain=0:1,samples=60] (\x,{\x*\x/2}) -- (1,0) -- cycle}{\tfrac13}{\tfrac16}{(c) exact flow}
-\draw[very thick,black,domain=0:1,samples=60] plot (\x,{\x*\x/2});
-\end{tikzpicture}
-\caption{(a) The coefficient path of $\mathrm{EES}_{\mathrm c}(2,5)$ in $\mathbb R^{1\times3}$: it visits the rows of $\bA$ and ends at $\bb^\top$, one segment per exponential. (b) Its projection to the $(x^{\one},x^{\bc})$-plane; the areas to the left of and below the path are the coefficients $\phi(\protect\TLeaf\,\protect\TChainTwo)$ and $\phi(\protect\TChainTwo\,\protect\TLeaf)$. (c) The same for the exact flow. Both paths end at the same corner because the scheme has classical order two; they split the rectangle differently because it does not have order three.}
-\label{fig:transfer-ees25}
-\end{figure}
 
 \begin{example}[$\mathrm{CF\text{-}EES}(2,5)$]
 \label{ex:transfer-cfees25}
