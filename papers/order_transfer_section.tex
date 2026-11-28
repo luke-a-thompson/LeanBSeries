@@ -32,11 +32,26 @@
 \definecolor{wotred}{RGB}{190,60,50}
 \definecolor{wotfill}{RGB}{70,120,200}
 \definecolor{wotorange}{RGB}{230,150,60}
+% Review markup: additions in green, deletions in red. To accept the edits,
+% define \revadd{#1} as #1 and \revdel{#1} as empty in the preamble.
+\providecommand{\revadd}[1]{{\color{green!45!black}#1}}
+\providecommand{\revdel}[1]{{\color{red!80!black}#1}}
+% In ees_simods.tex declare \newsiamthm{conjecture}{Conjecture} in the preamble.
+\ifdefined\conjecture\else\newtheorem{conjecture}[theorem]{Conjecture}\fi
 
 \section{Forward order for general Williamson coefficients}
 \label{sec:order-transfer}
 
-We show that the commutator-free method \eqref{eq:bazavov-cf-lift} inherits the classical order of the Runge--Kutta method \eqref{eq:2n_rk}, for arbitrary real coefficients $(A_i,B_i)_{i=1}^s$ and every order $p$. In particular, forward order two of $\mathrm{CF\text{-}EES}_{\mathrm c}(2,2s-1)$ follows from Theorem~\ref{thm:cosine-ees-order} for every $s\geq2$, without the computation in Lemma~\ref{lem:forest-certificate}. The proof has three ingredients: the Lie--Butcher coefficients are the signature of a piecewise-linear path through the rows of the tableau (Lemma~\ref{lem:stages-signature}); for Williamson coefficients, signed areas of this path are again coordinates of the path (Lemma~\ref{lem:area}); and integration by parts trades a factor of an iterated integral for a signed area (Lemma~\ref{lem:parts}). In short, the order of the exponentials enters the coefficients only through signed areas, and for Williamson coefficients those areas are classical elementary weights, so the ordered conditions carry no information beyond the classical ones. Figure~\ref{fig:transfer-ees25} and Example~\ref{ex:transfer-cfees25} illustrate this for $\mathrm{CF\text{-}EES}(2,5)$.
+We show that the commutator-free method \eqref{eq:bazavov-cf-lift} inherits the classical order of the Runge--Kutta method \eqref{eq:2n_rk}, for arbitrary real coefficients $(A_i,B_i)_{i=1}^s$ and every order $p$. \revadd{This is a conjecture of Bazavov.}
+
+\begin{conjecture}[\revadd{Bazavov \cite{bazavov_commutator-free_2020}}]
+\label{conj:bazavov}
+\revadd{If the Runge--Kutta method \eqref{eq:2n_rk} has classical order $p$, then the commutator-free method \eqref{eq:bazavov-cf-lift} has order $p$.}
+\end{conjecture}
+
+\revadd{Bazavov \cite{bazavov_commutator-free_2020} proved this for $s=p=3$ and tested it numerically on five methods of higher order. Bazavov and Chuna \cite{bazavov2021efficient} noted that the one order condition at $p=3$ that is not classical is the condition for $2N$ storage, and added numerical tests at order four. The conjecture is stated as open in \cite{bazavov_2n-storage_2025}. Theorem~\ref{thm:transfer} proves it for all $s$ and $p$.}
+
+\revdel{In particular,} \revadd{As a special case,} forward order two of $\mathrm{CF\text{-}EES}_{\mathrm c}(2,2s-1)$ follows from Theorem~\ref{thm:cosine-ees-order} for every $s\geq2$, without the computation in Lemma~\ref{lem:forest-certificate}. The proof has three ingredients: the Lie--Butcher coefficients are the signature of a piecewise-linear path through the rows of the tableau (Lemma~\ref{lem:stages-signature}); for Williamson coefficients, signed areas of this path are again coordinates of the path (Lemma~\ref{lem:area}); and integration by parts trades a factor of an iterated integral for a signed area (Lemma~\ref{lem:parts}). In short, the order of the exponentials enters the coefficients only through signed areas, and for Williamson coefficients those areas are classical elementary weights, so the ordered conditions carry no information beyond the classical ones. Figure~\ref{fig:transfer-ees25} and Example~\ref{ex:transfer-cfees25} illustrate this for $\mathrm{CF\text{-}EES}(2,5)$.
 
 \subsection{The coefficient path}
 
@@ -51,9 +66,9 @@ By \eqref{eq:williamson-unroll}, the rows $\ba_i$ of the Butcher matrix $\bA=(a_
 S_t(u_1\cdots u_m)=\int_{0<t_1<\cdots<t_m<t}\mathrm dx^{u_1}_{t_1}\cdots\mathrm dx^{u_m}_{t_m}
 =\int_0^tS_v(u_1\cdots u_{m-1})\,\mathrm dx^{u_m}_v,\qquad S_t(\emptyset)=1,
 \end{equation}
-for the signature of $x$ paired with $u_1\otimes\cdots\otimes u_m$. Over a single segment this is $\frac1{m!}\prod_r\bbeta_lu_r$, and Chen's identity assembles several segments.
+for the signature of $x$ paired with $u_1\otimes\cdots\otimes u_m$. Over a single segment this is $\frac1{m!}\prod_r\bbeta_lu_r$, and Chen's identity \revadd{\cite{chen1957integration}} assembles several segments.
 
-For $\tau\in\mathcal T^{\mathrm{pl}}$ let $\bg(\tau)=(g_1(\tau),\ldots,g_s(\tau))^\top$ collect the stage coefficients of Section~\ref{subsec:cfees-character-construction}. Then $\mathcal V_l(\tau)=\bbeta_l\bg(\tau)$ in \eqref{eq:owren-exponential} is the increment of $x^{\bg(\tau)}$ over the $l$th segment, so each exponential is one straight segment.
+For $\tau\in\mathcal T^{\mathrm{pl}}$ let $\bg(\tau)=(g_1(\tau),\ldots,g_s(\tau))^\top$ collect the stage coefficients of Section~\ref{subsec:cfees-character-construction}. Then $\mathcal V_l(\tau)=\bbeta_l\bg(\tau)$ in \eqref{eq:owren-exponential} is the increment of $x^{\bg(\tau)}$ over the $l$th segment, so each exponential is one straight segment. \revadd{Paths of characters on planar forests are the planarly branched rough paths of \cite{curry2020planarly}; the path $x$ is a piecewise-linear example.}
 
 \begin{lemma}[Lie--Butcher coefficients as signatures]
 \label{lem:stages-signature}
@@ -203,7 +218,7 @@ Let $z_1,\ldots,z_m,y:[0,T]\to\mathbb R$ be piecewise continuously differentiabl
 Add the product rule $\mathrm d(y\prod_jz_j)=\prod_jz_j\,\mathrm dy+\sum_iy\prod_{j\neq i}z_j\,\mathrm dz_i$ to the sum over $i$ of $\prod_{j\neq i}z_j\,\mathrm d\Area(z_i,y)=\prod_jz_j\,\mathrm dy-y\prod_{j\neq i}z_j\,\mathrm dz_i$, and integrate.
 \end{proof}
 
-Each integral on the right of \eqref{eq:parts} has one factor fewer than the integral on the left, at the price of integrating against an area; for the coefficient path, Lemma~\ref{lem:area} turns that area back into a path coordinate. To record the result, let $M_\sigma$, $\sigma\in\mathcal T$, be indeterminates of degree $|\sigma|$, and for a polynomial $Q$ and a row $r\in\mathbb R^{1\times s}$ write $Q[r]$ for its value at $M_\sigma=r\bPhi(\sigma)$. Thus $M_\sigma[x(t)]=x^{\bPhi(\sigma)}(t)$ is the projection of the path onto the elementary weight vector of $\sigma$, and $M_\sigma[\bb^\top]$ is the classical elementary weight. For a monomial $\mu=M_{\sigma_1}\cdots M_{\sigma_m}$ and $\sigma\in\mathcal T$, define the polynomial $\Mom(\mu;\sigma)$ by recursion on $m$,
+\revadd{Every iterated integral is a polynomial in iterated areas \cite{diehl2020areas,salvi2023structure}; \eqref{eq:parts} is the step of that reduction used here.} Each integral on the right of \eqref{eq:parts} has one factor fewer than the integral on the left, at the price of integrating against an area; for the coefficient path, Lemma~\ref{lem:area} turns that area back into a path coordinate. To record the result, let $M_\sigma$, $\sigma\in\mathcal T$, be indeterminates of degree $|\sigma|$, and for a polynomial $Q$ and a row $r\in\mathbb R^{1\times s}$ write $Q[r]$ for its value at $M_\sigma=r\bPhi(\sigma)$. Thus $M_\sigma[x(t)]=x^{\bPhi(\sigma)}(t)$ is the projection of the path onto the elementary weight vector of $\sigma$, and $M_\sigma[\bb^\top]$ is the classical elementary weight. For a monomial $\mu=M_{\sigma_1}\cdots M_{\sigma_m}$ and $\sigma\in\mathcal T$, define the polynomial $\Mom(\mu;\sigma)$ by recursion on $m$,
 \begin{equation}
 \label{eq:moment-recursion}
 (m+1)\,\Mom(\mu;\sigma)=M_\sigma\,\mu+\sum_{i=1}^m\Mom\Bigl(\prod_{j\neq i}M_{\sigma_j};\ \sigma_i\curvearrowright\sigma-\sigma\curvearrowright\sigma_i\Bigr),
@@ -282,7 +297,7 @@ which is $t^{|\omega|}\phiex(\omega)$ by \eqref{eq:exact-character}.
 
 \begin{theorem}[Order transfer]
 \label{thm:transfer}
-Let $p\geq1$. If the Runge--Kutta method \eqref{eq:2n_rk} has classical order $p$, then $\phi(\omega)=\phiex(\omega)$ for every $\omega\in\mathcal F^{\mathrm{pl}}$ with $|\omega|\leq p$. Consequently, if $\xi\in C^{p+1}$, the commutator-free method \eqref{eq:bazavov-cf-lift} has forward order $p$.
+Let $p\geq1$. If the Runge--Kutta method \eqref{eq:2n_rk} has classical order $p$, then $\phi(\omega)=\phiex(\omega)$ for every $\omega\in\mathcal F^{\mathrm{pl}}$ with $|\omega|\leq p$. Consequently, if $\xi\in C^{p+1}$, the commutator-free method \eqref{eq:bazavov-cf-lift} has forward order $p$\revadd{, and Conjecture~\ref{conj:bazavov} holds}.
 \end{theorem}
 
 \begin{proof}
